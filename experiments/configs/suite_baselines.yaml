@@ -1,0 +1,4 @@
+name: suite_baselines
+experiments:
+  - exp_b0_direct.yaml
+  - exp_b1_cot.yaml

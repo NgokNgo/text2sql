@@ -1,0 +1,8 @@
+name: spider_test_sample30
+questions_file: data/test.json
+tables_file: data/test_tables.json
+db_root: database/spider
+limit: 30
+db_ids: null
+shuffle: true
+sample_seed: 42

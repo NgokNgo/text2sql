@@ -1,0 +1,17 @@
+name: b1_cot
+model: qwen2.5-coder-3b
+dataset: spider_test
+prompt: cot_sql
+generation:
+  do_sample: false
+  temperature: null
+  top_p: null
+  max_new_tokens: 512      # chot tu 30-sample test: output reasoning+SQL max 345 tokens (p95 322)
+  num_return_sequences: 1
+  seed: 42
+runtime:
+  output_root: experiments/outputs
+  batch_size: 1
+  save_every: 50
+  log_every: 10
+  resume: true

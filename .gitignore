@@ -15,12 +15,8 @@ Thumbs.db
 # Spider databases
 database/spider/
 
-# ViText2SQL dataset
-data/train.json
-data/dev.json
-data/test.json
-data/tables.json
-data/syllable-level/
+# Spider 1.0 dataset (local only)
+/data/
 
 # Local data packaging (upload to Drive manually)
 dist/
@@ -38,3 +34,6 @@ checkpoints/
 
 # Generated predictions and temporary artifacts
 artifacts/
+
+# Experiment outputs
+experiments/outputs/

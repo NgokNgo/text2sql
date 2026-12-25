@@ -1,0 +1,8 @@
+name: spider_dev
+questions_file: data/dev.json
+tables_file: data/tables.json
+db_root: database/spider
+limit: null
+db_ids: null
+shuffle: false
+sample_seed: 42

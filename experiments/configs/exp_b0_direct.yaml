@@ -1,0 +1,17 @@
+name: b0_direct
+model: qwen2.5-coder-3b
+dataset: spider_test
+prompt: direct_sql
+generation:
+  do_sample: false
+  temperature: null
+  top_p: null
+  max_new_tokens: 192      # chot tu length stats: max gold SQL 130 (dev) / 146 (test) tokens; 192 = from_max
+  num_return_sequences: 1
+  seed: 42
+runtime:
+  output_root: experiments/outputs
+  batch_size: 1
+  save_every: 50
+  log_every: 10
+  resume: true

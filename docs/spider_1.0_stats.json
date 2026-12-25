@@ -1,0 +1,1372 @@
+{
+  "release": {
+    "name": "Spider 1.0 (official zip, Google Drive, ban 2024 co test set)",
+    "source_url": "https://drive.google.com/file/d/1403EGqzIDoHMdQF4c9Bkyl7dZLZ5Wt6J/view",
+    "zip_sha256": "00636695dabed6b5f4b8328a16b13e069a2f16591d5efcce57660669c85b121b",
+    "data_files": {
+      "train_spider.json": {
+        "bytes": 24928884,
+        "sha256": "c43d0d72e59e1a9e1a60837da9bf70d5a6277226bdb7f634d544f380646f527a"
+      },
+      "train_others.json": {
+        "bytes": 8514621,
+        "sha256": "7adb04af470b3c9be653504e03c9a36c1b963a861f308ecf25d436472284e10f"
+      },
+      "dev.json": {
+        "bytes": 3629512,
+        "sha256": "30d64a3fccde493226df79687aed9e4a1c0129525baf44f29c0573d914d758a4"
+      },
+      "test.json": {
+        "bytes": 7801951,
+        "sha256": "ce9b3d20429b2f57f49fb3c06c83c0f73880a35cd2bdb43665c4d3ffc491761b"
+      },
+      "tables.json": {
+        "bytes": 810971,
+        "sha256": "61bb20aa401f03164e2d7f3b16509b7b5f79cc9c943ca7bd159046df1159e2ed"
+      },
+      "test_tables.json": {
+        "bytes": 760941,
+        "sha256": "7760883d07453737f70aa5ff4c21fb4e14d2a77c06a063a3c023f4905b7faee0"
+      },
+      "train_gold.sql": {
+        "bytes": 1176039,
+        "sha256": "20b623d4873dad57f5f66cbeaaee5d400def52d77c5a136bba879605660a6613"
+      },
+      "dev_gold.sql": {
+        "bytes": 124056,
+        "sha256": "0b14e99791ebc59741608e68d1d73a6dbb75556c435faa3f4dce816b90c96661"
+      },
+      "test_gold.sql": {
+        "bytes": 274612,
+        "sha256": "dd72ce4cb693f12e5551575bb6c87c0a3d1f4bb2eba046ac57e6bf382b71ad88"
+      },
+      "README.txt": {
+        "bytes": 5944,
+        "sha256": "eca3bc6acebbe9a100b92bbb79a6a212f5bbfd9bcb23cca41392ac9ebad69acb"
+      }
+    },
+    "zip_bytes": 205800266
+  },
+  "schema_metadata": {
+    "tables_json_dbs": 166,
+    "test_tables_json_dbs": 206,
+    "union_dbs": 206,
+    "tables_missing_from_test_tables": [],
+    "schema_entries_differing_between_tables_and_test_tables": [
+      "scholar",
+      "formula_1"
+    ],
+    "all_dbs_schema": {
+      "num_databases": 206,
+      "tables_per_db": {
+        "count": 206,
+        "mean": 5.13,
+        "median": 4.0,
+        "std": 3.7,
+        "p90": 11.0,
+        "p95": 13.0,
+        "min": 2,
+        "max": 26
+      },
+      "columns_per_db": {
+        "count": 206,
+        "mean": 25.67,
+        "median": 19.0,
+        "std": 28.24,
+        "p90": 47.0,
+        "p95": 64.0,
+        "min": 5,
+        "max": 352
+      },
+      "columns_per_table_mean": 5.01,
+      "primary_keys_per_db": {
+        "count": 206,
+        "mean": 4.61,
+        "median": 3.0,
+        "std": 3.23,
+        "p90": 9.0,
+        "p95": 11.0,
+        "min": 0,
+        "max": 18
+      },
+      "foreign_keys_per_db": {
+        "count": 206,
+        "mean": 4.56,
+        "median": 3.0,
+        "std": 4.53,
+        "p90": 11.0,
+        "p95": 14.0,
+        "min": 0,
+        "max": 25
+      },
+      "column_types": {
+        "boolean": 5,
+        "number": 2548,
+        "others": 13,
+        "text": 2481,
+        "time": 241
+      },
+      "sqlite_sequence_dbs": 3,
+      "schema_text_words_per_db": {
+        "count": 206,
+        "mean": 75.7,
+        "median": 52.0,
+        "std": 67.42,
+        "p90": 157.0,
+        "p95": 201.75,
+        "min": 17,
+        "max": 640
+      },
+      "schema_text_lexical_tokens_per_db": {
+        "count": 206,
+        "mean": 106.52,
+        "median": 73.5,
+        "std": 97.48,
+        "p90": 210.0,
+        "p95": 270.25,
+        "min": 25,
+        "max": 1018
+      },
+      "schema_text_chars_per_db": {
+        "count": 206,
+        "mean": 473.56,
+        "median": 321.0,
+        "std": 407.69,
+        "p90": 967.5,
+        "p95": 1289.5,
+        "min": 99,
+        "max": 3347
+      }
+    },
+    "train_dev_schema_166": {
+      "num_databases": 166,
+      "tables_per_db": {
+        "count": 166,
+        "mean": 5.28,
+        "median": 4.0,
+        "std": 3.86,
+        "p90": 11.0,
+        "p95": 13.75,
+        "min": 2,
+        "max": 26
+      },
+      "columns_per_db": {
+        "count": 166,
+        "mean": 27.13,
+        "median": 19.5,
+        "std": 30.71,
+        "p90": 49.5,
+        "p95": 64.0,
+        "min": 6,
+        "max": 352
+      },
+      "columns_per_table_mean": 5.14,
+      "primary_keys_per_db": {
+        "count": 166,
+        "mean": 4.7,
+        "median": 3.0,
+        "std": 3.37,
+        "p90": 10.0,
+        "p95": 11.75,
+        "min": 0,
+        "max": 18
+      },
+      "foreign_keys_per_db": {
+        "count": 166,
+        "mean": 4.79,
+        "median": 3.0,
+        "std": 4.8,
+        "p90": 11.0,
+        "p95": 15.0,
+        "min": 0,
+        "max": 25
+      },
+      "column_types": {
+        "boolean": 5,
+        "number": 2178,
+        "others": 8,
+        "text": 2097,
+        "time": 215
+      },
+      "sqlite_sequence_dbs": 3,
+      "schema_text_words_per_db": {
+        "count": 166,
+        "mean": 79.01,
+        "median": 52.5,
+        "std": 70.84,
+        "p90": 163.0,
+        "p95": 203.25,
+        "min": 19,
+        "max": 640
+      },
+      "schema_text_lexical_tokens_per_db": {
+        "count": 166,
+        "mean": 111.42,
+        "median": 77.5,
+        "std": 103.48,
+        "p90": 235.5,
+        "p95": 270.25,
+        "min": 29,
+        "max": 1018
+      },
+      "schema_text_chars_per_db": {
+        "count": 166,
+        "mean": 493.17,
+        "median": 325.5,
+        "std": 424.15,
+        "p90": 984.0,
+        "p95": 1289.5,
+        "min": 108,
+        "max": 3347
+      }
+    }
+  },
+  "database_files": {
+    "expected_from_metadata": 206,
+    "sqlite_files_found": 206,
+    "sqlite_files_without_metadata": [],
+    "integrity_ok": 206,
+    "integrity_failed": {},
+    "table_set_mismatch_count": 0,
+    "table_set_mismatch_examples": {},
+    "total_rows_all_dbs": 1849903,
+    "total_bytes": 491814912,
+    "rows_per_db": {
+      "count": 206,
+      "mean": 8980.11,
+      "median": 38.0,
+      "std": 57821.54,
+      "p90": 227.5,
+      "p95": 13030.75,
+      "min": 0,
+      "max": 553693
+    },
+    "size_bytes_per_db": {
+      "count": 206,
+      "mean": 2387451.03,
+      "median": 28672.0,
+      "std": 23256389.4,
+      "p90": 81920.0,
+      "p95": 755712.0,
+      "min": 8192,
+      "max": 316854272
+    }
+  },
+  "splits": {
+    "train_spider": {
+      "file": "train_spider.json",
+      "examples": 7000,
+      "databases": 140,
+      "examples_per_db": {
+        "count": 140,
+        "mean": 50.0,
+        "median": 40.5,
+        "std": 31.74,
+        "p90": 90.3,
+        "p95": 100.0,
+        "min": 7,
+        "max": 170
+      },
+      "db_ids": [
+        "activity_1",
+        "aircraft",
+        "allergy_1",
+        "apartment_rentals",
+        "architecture",
+        "assets_maintenance",
+        "baseball_1",
+        "behavior_monitoring",
+        "bike_1",
+        "body_builder",
+        "book_2",
+        "browser_web",
+        "candidate_poll",
+        "chinook_1",
+        "cinema",
+        "city_record",
+        "climbing",
+        "club_1",
+        "coffee_shop",
+        "college_1",
+        "college_2",
+        "college_3",
+        "company_1",
+        "company_employee",
+        "company_office",
+        "county_public_safety",
+        "cre_Doc_Control_Systems",
+        "cre_Doc_Tracking_DB",
+        "cre_Docs_and_Epenses",
+        "cre_Drama_Workshop_Groups",
+        "cre_Theme_park",
+        "csu_1",
+        "culture_company",
+        "customer_complaints",
+        "customer_deliveries",
+        "customers_and_addresses",
+        "customers_and_invoices",
+        "customers_and_products_contacts",
+        "customers_campaigns_ecommerce",
+        "customers_card_transactions",
+        "debate",
+        "decoration_competition",
+        "department_management",
+        "department_store",
+        "device",
+        "document_management",
+        "dorm_1",
+        "driving_school",
+        "e_government",
+        "e_learning",
+        "election",
+        "election_representative",
+        "entertainment_awards",
+        "entrepreneur",
+        "epinions_1",
+        "farm",
+        "film_rank",
+        "flight_1",
+        "flight_4",
+        "flight_company",
+        "formula_1",
+        "game_1",
+        "game_injury",
+        "gas_company",
+        "gymnast",
+        "hospital_1",
+        "hr_1",
+        "icfp_1",
+        "inn_1",
+        "insurance_and_eClaims",
+        "insurance_fnol",
+        "insurance_policies",
+        "journal_committee",
+        "loan_1",
+        "local_govt_and_lot",
+        "local_govt_in_alabama",
+        "local_govt_mdm",
+        "machine_repair",
+        "manufactory_1",
+        "manufacturer",
+        "match_season",
+        "medicine_enzyme_interaction",
+        "mountain_photos",
+        "movie_1",
+        "music_1",
+        "music_2",
+        "music_4",
+        "musical",
+        "network_2",
+        "news_report",
+        "party_host",
+        "party_people",
+        "performance_attendance",
+        "perpetrator",
+        "phone_1",
+        "phone_market",
+        "pilot_record",
+        "product_catalog",
+        "products_for_hire",
+        "products_gen_characteristics",
+        "program_share",
+        "protein_institute",
+        "race_track",
+        "railway",
+        "restaurant_1",
+        "riding_club",
+        "roller_coaster",
+        "sakila_1",
+        "school_bus",
+        "school_finance",
+        "school_player",
+        "scientist_1",
+        "ship_1",
+        "ship_mission",
+        "shop_membership",
+        "small_bank_1",
+        "soccer_1",
+        "soccer_2",
+        "solvency_ii",
+        "sports_competition",
+        "station_weather",
+        "store_1",
+        "store_product",
+        "storm_record",
+        "student_1",
+        "student_assessment",
+        "swimming",
+        "theme_gallery",
+        "tracking_grants_for_research",
+        "tracking_orders",
+        "tracking_share_transactions",
+        "tracking_software_problems",
+        "train_station",
+        "twitter_1",
+        "university_basketball",
+        "voter_2",
+        "wedding",
+        "wine_1",
+        "workshop_paper",
+        "wrestler"
+      ],
+      "missing_required_fields": {},
+      "questions_with_non_ascii": 12,
+      "question_tokens": {
+        "count": 7000,
+        "mean": 14.18,
+        "median": 14.0,
+        "std": 4.67,
+        "p90": 20.0,
+        "p95": 22.0,
+        "min": 4,
+        "max": 44
+      },
+      "query_tokens": {
+        "count": 7000,
+        "mean": 18.49,
+        "median": 16.0,
+        "std": 9.96,
+        "p90": 31.0,
+        "p95": 36.0,
+        "min": 4,
+        "max": 90
+      },
+      "question_chars": {
+        "count": 7000,
+        "mean": 70.86,
+        "median": 69.0,
+        "std": 23.89,
+        "p90": 102.0,
+        "p95": 112.0,
+        "min": 16,
+        "max": 224
+      },
+      "query_chars": {
+        "count": 7000,
+        "mean": 109.64,
+        "median": 93.0,
+        "std": 64.8,
+        "p90": 189.0,
+        "p95": 223.0,
+        "min": 18,
+        "max": 577
+      },
+      "unique_questions_normalized": 6960,
+      "duplicate_question_texts": 33,
+      "duplicate_question_extra_occurrences": 40,
+      "same_db_question_different_sql": 1,
+      "same_db_question_different_sql_examples": [
+        {
+          "db_id": "hr_1",
+          "question": "display the department name and number of employees in each of the department.",
+          "sqls": [
+            "SELECT T2.department_name ,  COUNT(*) FROM employees AS T1 JOIN departments AS T2 ON T1.department_id  =  T2.department_id GROUP BY T2.department_name",
+            "SELECT department_name ,  COUNT(*) FROM employees AS T1 JOIN departments AS T2 ON T1.department_id  =  T2.department_id GROUP BY department_name"
+          ]
+        }
+      ],
+      "duplicate_db_plus_query_extra": 3021,
+      "feature_counts": {
+        "distinct": 464,
+        "nested": 1019,
+        "union": 67,
+        "intersect": 250,
+        "except": 209,
+        "set_operation": 526,
+        "has_agg": 3270,
+        "group_by": 1775,
+        "having": 427,
+        "order_by": 1628,
+        "limit": 1107,
+        "join": 2771,
+        "where": 3502,
+        "like": 171,
+        "in": 272,
+        "between": 74,
+        "exists": 0,
+        "case": 0,
+        "or": 208,
+        "and": 592
+      },
+      "feature_percent": {
+        "distinct": 6.63,
+        "nested": 14.56,
+        "union": 0.96,
+        "intersect": 3.57,
+        "except": 2.99,
+        "set_operation": 7.51,
+        "has_agg": 46.71,
+        "group_by": 25.36,
+        "having": 6.1,
+        "order_by": 23.26,
+        "limit": 15.81,
+        "join": 39.59,
+        "where": 50.03,
+        "like": 2.44,
+        "in": 3.89,
+        "between": 1.06,
+        "exists": 0.0,
+        "case": 0.0,
+        "or": 2.97,
+        "and": 8.46
+      },
+      "kind_counts": {
+        "simple_select": 1159,
+        "order_limit": 656,
+        "aggregation": 1794,
+        "join": 2372,
+        "nested": 493,
+        "set_operation": 526
+      },
+      "kind_percent": {
+        "simple_select": 16.56,
+        "order_limit": 9.37,
+        "aggregation": 25.63,
+        "join": 33.89,
+        "nested": 7.04,
+        "set_operation": 7.51
+      },
+      "question_first_word_top": [
+        [
+          "what",
+          2578
+        ],
+        [
+          "find",
+          1090
+        ],
+        [
+          "show",
+          737
+        ],
+        [
+          "how",
+          726
+        ],
+        [
+          "list",
+          466
+        ],
+        [
+          "which",
+          409
+        ],
+        [
+          "return",
+          253
+        ],
+        [
+          "count",
+          172
+        ],
+        [
+          "give",
+          125
+        ],
+        [
+          "for",
+          125
+        ],
+        [
+          "who",
+          57
+        ],
+        [
+          "please",
+          42
+        ],
+        [
+          "display",
+          41
+        ],
+        [
+          "in",
+          24
+        ],
+        [
+          "when",
+          21
+        ]
+      ],
+      "gold_execution": {
+        "checked": 7000,
+        "executable": 6997,
+        "executable_rate": 99.96,
+        "error_counts_top": [
+          [
+            "ORDER BY clause should come after INTERSECT not before",
+            2
+          ],
+          [
+            "no such table: Ref_Company_Types",
+            1
+          ]
+        ],
+        "error_examples": [
+          {
+            "db_id": "assets_maintenance",
+            "question": "What is the description of the type of the company who concluded its contracts most recently?",
+            "query": "SELECT T1.company_name FROM Third_Party_Companies AS T1 JOIN Maintenance_Contracts AS T2 ON T1.company_id  =  T2.maintenance_contract_company_id JOIN Ref_Company_Types AS T3 ON T1.company_type_code  =  T3.company_type_code ORDER BY T2.contract_end_date DESC LIMIT 1",
+            "error": "no such table: Ref_Company_Types"
+          },
+          {
+            "db_id": "document_management",
+            "question": "Find the list of documents that are both in the most three popular type and have the most three popular structure.",
+            "query": "SELECT document_name FROM documents GROUP BY document_type_code ORDER BY count(*) DESC LIMIT 3 INTERSECT SELECT document_name FROM documents GROUP BY document_structure_code ORDER BY count(*) DESC LIMIT 3",
+            "error": "ORDER BY clause should come after INTERSECT not before"
+          },
+          {
+            "db_id": "document_management",
+            "question": "What are the names of documents that have both one of the three most common types and one of three most common structures?",
+            "query": "SELECT document_name FROM documents GROUP BY document_type_code ORDER BY count(*) DESC LIMIT 3 INTERSECT SELECT document_name FROM documents GROUP BY document_structure_code ORDER BY count(*) DESC LIMIT 3",
+            "error": "ORDER BY clause should come after INTERSECT not before"
+          }
+        ],
+        "seconds": 8.51
+      }
+    },
+    "train_others": {
+      "file": "train_others.json",
+      "examples": 1659,
+      "databases": 6,
+      "examples_per_db": {
+        "count": 6,
+        "mean": 276.5,
+        "median": 153.0,
+        "std": 206.45,
+        "p90": 566.5,
+        "p95": 567.75,
+        "min": 109,
+        "max": 569
+      },
+      "db_ids": [
+        "academic",
+        "geo",
+        "imdb",
+        "restaurants",
+        "scholar",
+        "yelp"
+      ],
+      "missing_required_fields": {},
+      "questions_with_non_ascii": 0,
+      "question_tokens": {
+        "count": 1659,
+        "mean": 9.23,
+        "median": 9,
+        "std": 3.51,
+        "p90": 14.0,
+        "p95": 16.0,
+        "min": 1,
+        "max": 25
+      },
+      "query_tokens": {
+        "count": 1659,
+        "mean": 31.61,
+        "median": 31,
+        "std": 15.5,
+        "p90": 53.0,
+        "p95": 57.0,
+        "min": 5,
+        "max": 81
+      },
+      "question_chars": {
+        "count": 1659,
+        "mean": 48.57,
+        "median": 46,
+        "std": 17.18,
+        "p90": 72.0,
+        "p95": 79.0,
+        "min": 3,
+        "max": 139
+      },
+      "query_chars": {
+        "count": 1659,
+        "mean": 178.67,
+        "median": 176,
+        "std": 92.34,
+        "p90": 300.0,
+        "p95": 344.0,
+        "min": 23,
+        "max": 438
+      },
+      "unique_questions_normalized": 1644,
+      "duplicate_question_texts": 15,
+      "duplicate_question_extra_occurrences": 15,
+      "same_db_question_different_sql": 0,
+      "same_db_question_different_sql_examples": [],
+      "duplicate_db_plus_query_extra": 909,
+      "feature_counts": {
+        "distinct": 573,
+        "nested": 331,
+        "union": 0,
+        "intersect": 0,
+        "except": 0,
+        "set_operation": 0,
+        "has_agg": 716,
+        "group_by": 178,
+        "having": 24,
+        "order_by": 175,
+        "limit": 58,
+        "join": 1041,
+        "where": 1589,
+        "like": 18,
+        "in": 106,
+        "between": 0,
+        "exists": 0,
+        "case": 0,
+        "or": 0,
+        "and": 635
+      },
+      "feature_percent": {
+        "distinct": 34.54,
+        "nested": 19.95,
+        "union": 0.0,
+        "intersect": 0.0,
+        "except": 0.0,
+        "set_operation": 0.0,
+        "has_agg": 43.16,
+        "group_by": 10.73,
+        "having": 1.45,
+        "order_by": 10.55,
+        "limit": 3.5,
+        "join": 62.75,
+        "where": 95.78,
+        "like": 1.08,
+        "in": 6.39,
+        "between": 0.0,
+        "exists": 0.0,
+        "case": 0.0,
+        "or": 0.0,
+        "and": 38.28
+      },
+      "kind_counts": {
+        "simple_select": 254,
+        "order_limit": 2,
+        "aggregation": 90,
+        "join": 982,
+        "nested": 331
+      },
+      "kind_percent": {
+        "simple_select": 15.31,
+        "order_limit": 0.12,
+        "aggregation": 5.42,
+        "join": 59.19,
+        "nested": 19.95
+      },
+      "question_first_word_top": [
+        [
+          "what",
+          518
+        ],
+        [
+          "how",
+          237
+        ],
+        [
+          "return",
+          185
+        ],
+        [
+          "which",
+          101
+        ],
+        [
+          "find",
+          89
+        ],
+        [
+          "papers",
+          71
+        ],
+        [
+          "where",
+          68
+        ],
+        [
+          "who",
+          61
+        ],
+        [
+          "give",
+          57
+        ],
+        [
+          "list",
+          43
+        ],
+        [
+          "in",
+          14
+        ],
+        [
+          "when",
+          14
+        ],
+        [
+          "datasets",
+          11
+        ],
+        [
+          "number",
+          10
+        ],
+        [
+          "most",
+          10
+        ]
+      ],
+      "gold_execution": {
+        "checked": 1659,
+        "executable": 1659,
+        "executable_rate": 100.0,
+        "error_counts_top": [],
+        "error_examples": [],
+        "seconds": 0.37
+      }
+    },
+    "dev": {
+      "file": "dev.json",
+      "examples": 1034,
+      "databases": 20,
+      "examples_per_db": {
+        "count": 20,
+        "mean": 51.7,
+        "median": 43.5,
+        "std": 29.62,
+        "p90": 84.8,
+        "p95": 93.4,
+        "min": 4,
+        "max": 120
+      },
+      "db_ids": [
+        "battle_death",
+        "car_1",
+        "concert_singer",
+        "course_teach",
+        "cre_Doc_Template_Mgt",
+        "dog_kennels",
+        "employee_hire_evaluation",
+        "flight_2",
+        "museum_visit",
+        "network_1",
+        "orchestra",
+        "pets_1",
+        "poker_player",
+        "real_estate_properties",
+        "singer",
+        "student_transcripts_tracking",
+        "tvshow",
+        "voter_1",
+        "world_1",
+        "wta_1"
+      ],
+      "missing_required_fields": {},
+      "questions_with_non_ascii": 3,
+      "question_tokens": {
+        "count": 1034,
+        "mean": 13.74,
+        "median": 13.0,
+        "std": 4.53,
+        "p90": 20.0,
+        "p95": 22.0,
+        "min": 5,
+        "max": 33
+      },
+      "query_tokens": {
+        "count": 1034,
+        "mean": 18.32,
+        "median": 16.0,
+        "std": 9.78,
+        "p90": 29.0,
+        "p95": 37.0,
+        "min": 4,
+        "max": 63
+      },
+      "question_chars": {
+        "count": 1034,
+        "mean": 68.05,
+        "median": 66.0,
+        "std": 22.71,
+        "p90": 98.0,
+        "p95": 109.35,
+        "min": 18,
+        "max": 174
+      },
+      "query_chars": {
+        "count": 1034,
+        "mean": 106.69,
+        "median": 89.0,
+        "std": 60.92,
+        "p90": 180.7,
+        "p95": 227.0,
+        "min": 20,
+        "max": 422
+      },
+      "unique_questions_normalized": 1034,
+      "duplicate_question_texts": 0,
+      "duplicate_question_extra_occurrences": 0,
+      "same_db_question_different_sql": 0,
+      "same_db_question_different_sql_examples": [],
+      "duplicate_db_plus_query_extra": 470,
+      "feature_counts": {
+        "distinct": 50,
+        "nested": 159,
+        "union": 11,
+        "intersect": 40,
+        "except": 31,
+        "set_operation": 80,
+        "has_agg": 551,
+        "group_by": 277,
+        "having": 79,
+        "order_by": 237,
+        "limit": 189,
+        "join": 408,
+        "where": 493,
+        "like": 14,
+        "in": 50,
+        "between": 8,
+        "exists": 0,
+        "case": 0,
+        "or": 38,
+        "and": 60
+      },
+      "feature_percent": {
+        "distinct": 4.84,
+        "nested": 15.38,
+        "union": 1.06,
+        "intersect": 3.87,
+        "except": 3.0,
+        "set_operation": 7.74,
+        "has_agg": 53.29,
+        "group_by": 26.79,
+        "having": 7.64,
+        "order_by": 22.92,
+        "limit": 18.28,
+        "join": 39.46,
+        "where": 47.68,
+        "like": 1.35,
+        "in": 4.84,
+        "between": 0.77,
+        "exists": 0.0,
+        "case": 0.0,
+        "or": 3.68,
+        "and": 5.8
+      },
+      "kind_counts": {
+        "simple_select": 157,
+        "order_limit": 95,
+        "aggregation": 292,
+        "join": 331,
+        "nested": 79,
+        "set_operation": 80
+      },
+      "kind_percent": {
+        "simple_select": 15.18,
+        "order_limit": 9.19,
+        "aggregation": 28.24,
+        "join": 32.01,
+        "nested": 7.64,
+        "set_operation": 7.74
+      },
+      "question_first_word_top": [
+        [
+          "what",
+          428
+        ],
+        [
+          "how",
+          126
+        ],
+        [
+          "find",
+          112
+        ],
+        [
+          "which",
+          78
+        ],
+        [
+          "show",
+          71
+        ],
+        [
+          "list",
+          62
+        ],
+        [
+          "return",
+          53
+        ],
+        [
+          "give",
+          33
+        ],
+        [
+          "count",
+          28
+        ],
+        [
+          "for",
+          15
+        ],
+        [
+          "who",
+          5
+        ],
+        [
+          "please",
+          4
+        ],
+        [
+          "when",
+          3
+        ],
+        [
+          "tell",
+          3
+        ],
+        [
+          "in",
+          2
+        ]
+      ],
+      "gold_execution": {
+        "checked": 1034,
+        "executable": 1034,
+        "executable_rate": 100.0,
+        "error_counts_top": [],
+        "error_examples": [],
+        "seconds": 2.05
+      }
+    },
+    "test": {
+      "file": "test.json",
+      "examples": 2147,
+      "databases": 40,
+      "examples_per_db": {
+        "count": 40,
+        "mean": 53.67,
+        "median": 44.0,
+        "std": 26.08,
+        "p90": 82.8,
+        "p95": 90.7,
+        "min": 15,
+        "max": 114
+      },
+      "db_ids": [
+        "aan_1",
+        "address_1",
+        "advertising_agencies",
+        "art_1",
+        "bakery_1",
+        "bbc_channels",
+        "bike_racing",
+        "boat_1",
+        "book_1",
+        "book_press",
+        "book_review",
+        "car_racing",
+        "car_road_race",
+        "club_leader",
+        "conference",
+        "country_language",
+        "cre_Doc_Workflow",
+        "cre_Doc_and_collections",
+        "cre_Students_Information_Systems",
+        "customers_and_orders",
+        "district_spokesman",
+        "e_commerce",
+        "government_shift",
+        "headphone_store",
+        "institution_sports",
+        "movie_2",
+        "online_exams",
+        "pilot_1",
+        "planet_1",
+        "real_estate_rentals",
+        "region_building",
+        "restaurant_bills",
+        "sing_contest",
+        "soccer_3",
+        "tv_shows",
+        "university_rank",
+        "vehicle_driver",
+        "vehicle_rent",
+        "video_game",
+        "warehouse_1"
+      ],
+      "missing_required_fields": {},
+      "questions_with_non_ascii": 8,
+      "question_tokens": {
+        "count": 2147,
+        "mean": 13.85,
+        "median": 13,
+        "std": 4.47,
+        "p90": 20.0,
+        "p95": 22.0,
+        "min": 5,
+        "max": 36
+      },
+      "query_tokens": {
+        "count": 2147,
+        "mean": 18.93,
+        "median": 16,
+        "std": 10.84,
+        "p90": 32.0,
+        "p95": 39.0,
+        "min": 4,
+        "max": 75
+      },
+      "question_chars": {
+        "count": 2147,
+        "mean": 69.0,
+        "median": 67,
+        "std": 22.68,
+        "p90": 98.0,
+        "p95": 110.0,
+        "min": 22,
+        "max": 185
+      },
+      "query_chars": {
+        "count": 2147,
+        "mean": 113.49,
+        "median": 93,
+        "std": 73.17,
+        "p90": 207.4,
+        "p95": 245.0,
+        "min": 22,
+        "max": 608
+      },
+      "unique_questions_normalized": 2142,
+      "duplicate_question_texts": 5,
+      "duplicate_question_extra_occurrences": 5,
+      "same_db_question_different_sql": 0,
+      "same_db_question_different_sql_examples": [],
+      "duplicate_db_plus_query_extra": 960,
+      "feature_counts": {
+        "distinct": 186,
+        "nested": 346,
+        "union": 22,
+        "intersect": 84,
+        "except": 75,
+        "set_operation": 181,
+        "has_agg": 1058,
+        "group_by": 613,
+        "having": 162,
+        "order_by": 510,
+        "limit": 335,
+        "join": 862,
+        "where": 951,
+        "like": 62,
+        "in": 85,
+        "between": 17,
+        "exists": 0,
+        "case": 0,
+        "or": 76,
+        "and": 119
+      },
+      "feature_percent": {
+        "distinct": 8.66,
+        "nested": 16.12,
+        "union": 1.02,
+        "intersect": 3.91,
+        "except": 3.49,
+        "set_operation": 8.43,
+        "has_agg": 49.28,
+        "group_by": 28.55,
+        "having": 7.55,
+        "order_by": 23.75,
+        "limit": 15.6,
+        "join": 40.15,
+        "where": 44.29,
+        "like": 2.89,
+        "in": 3.96,
+        "between": 0.79,
+        "exists": 0.0,
+        "case": 0.0,
+        "or": 3.54,
+        "and": 5.54
+      },
+      "kind_counts": {
+        "simple_select": 318,
+        "order_limit": 206,
+        "aggregation": 576,
+        "join": 701,
+        "nested": 165,
+        "set_operation": 181
+      },
+      "kind_percent": {
+        "simple_select": 14.81,
+        "order_limit": 9.59,
+        "aggregation": 26.83,
+        "join": 32.65,
+        "nested": 7.69,
+        "set_operation": 8.43
+      },
+      "question_first_word_top": [
+        [
+          "what",
+          821
+        ],
+        [
+          "find",
+          239
+        ],
+        [
+          "how",
+          209
+        ],
+        [
+          "show",
+          198
+        ],
+        [
+          "list",
+          188
+        ],
+        [
+          "which",
+          121
+        ],
+        [
+          "return",
+          91
+        ],
+        [
+          "count",
+          76
+        ],
+        [
+          "give",
+          71
+        ],
+        [
+          "for",
+          42
+        ],
+        [
+          "please",
+          17
+        ],
+        [
+          "who",
+          16
+        ],
+        [
+          "select",
+          13
+        ],
+        [
+          "in",
+          9
+        ],
+        [
+          "sort",
+          7
+        ]
+      ],
+      "gold_execution": {
+        "checked": 2147,
+        "executable": 2147,
+        "executable_rate": 100.0,
+        "error_counts_top": [],
+        "error_examples": [],
+        "seconds": 4.48
+      }
+    }
+  },
+  "all_splits": {
+    "examples_sum": 11840,
+    "unique_db_ids": 206,
+    "db_ids_not_in_metadata": [],
+    "metadata_dbs_unused_by_any_split": [],
+    "db_overlap_between_splits": {
+      "train_spider&train_others": [],
+      "train_spider&dev": [],
+      "train_spider&test": [],
+      "train_others&dev": [],
+      "train_others&test": [],
+      "dev&test": []
+    },
+    "feature_counts": {
+      "distinct": 1273,
+      "nested": 1855,
+      "union": 100,
+      "intersect": 374,
+      "except": 315,
+      "set_operation": 787,
+      "has_agg": 5595,
+      "group_by": 2843,
+      "having": 692,
+      "order_by": 2550,
+      "limit": 1689,
+      "join": 5082,
+      "where": 6535,
+      "like": 265,
+      "in": 513,
+      "between": 99,
+      "exists": 0,
+      "case": 0,
+      "or": 322,
+      "and": 1406
+    },
+    "feature_percent": {
+      "distinct": 10.75,
+      "nested": 15.67,
+      "union": 0.84,
+      "intersect": 3.16,
+      "except": 2.66,
+      "set_operation": 6.65,
+      "has_agg": 47.26,
+      "group_by": 24.01,
+      "having": 5.84,
+      "order_by": 21.54,
+      "limit": 14.27,
+      "join": 42.92,
+      "where": 55.19,
+      "like": 2.24,
+      "in": 4.33,
+      "between": 0.84,
+      "exists": 0.0,
+      "case": 0.0,
+      "or": 2.72,
+      "and": 11.88
+    },
+    "kind_counts": {
+      "simple_select": 1888,
+      "order_limit": 959,
+      "aggregation": 2752,
+      "join": 4386,
+      "nested": 1068,
+      "set_operation": 787
+    },
+    "kind_percent": {
+      "simple_select": 15.95,
+      "order_limit": 8.1,
+      "aggregation": 23.24,
+      "join": 37.04,
+      "nested": 9.02,
+      "set_operation": 6.65
+    },
+    "question_tokens": {
+      "count": 11840,
+      "mean": 13.39,
+      "median": 13.0,
+      "std": 4.78,
+      "p90": 20.0,
+      "p95": 22.0,
+      "min": 1,
+      "max": 44
+    },
+    "query_tokens": {
+      "count": 11840,
+      "mean": 20.4,
+      "median": 17.0,
+      "std": 11.94,
+      "p90": 36.0,
+      "p95": 45.0,
+      "min": 4,
+      "max": 90
+    }
+  }
+}

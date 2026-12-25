@@ -1,0 +1,10 @@
+name: qwen2.5-coder-3b
+path: Qwen/Qwen2.5-Coder-3B-Instruct
+revision: null
+device: auto              # auto -> cuda neu co, else cpu
+dtype: auto               # auto/float32/float16/bfloat16
+load_in_4bit: false       # chi dung duoc voi cuda + bitsandbytes
+trust_remote_code: false
+local_files_only: false
+max_context_tokens: 32768
+attn_implementation: null

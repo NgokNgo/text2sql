@@ -1,0 +1,15 @@
+name: cot_sql
+output_mode: cot
+system: |-
+  You are an SQLite expert. Reason briefly step by step, then give the final SQLite query in this exact format:
+  Reasoning: <brief reasoning>
+  Final SQL:
+  ```sql
+  <query>
+  ```
+  Use only tables and columns from the schema. Use SQLite syntax.
+user: |-
+  Database schema:
+  {schema}
+
+  Question: {question}

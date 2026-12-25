@@ -1,0 +1,93 @@
+{
+  "experiment": "b0_direct",
+  "model": {
+    "name": "qwen2.5-coder-3b",
+    "path": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "max_context_tokens": 32768
+  },
+  "dataset": {
+    "name": "spider_test",
+    "questions_file": "data/test.json",
+    "tables_file": "data/test_tables.json",
+    "limit": null
+  },
+  "prompt": {
+    "name": "direct_sql",
+    "output_mode": "direct"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "max_new_tokens": 192,
+    "num_return_sequences": 1,
+    "seed": 42
+  },
+  "examples": 2147,
+  "input_tokens": {
+    "dist": {
+      "count": 2147,
+      "mean": 336.54,
+      "median": 273.0,
+      "std": 195.29,
+      "p90": 576.4,
+      "p95": 900.7,
+      "p99": 909.0,
+      "min": 134,
+      "max": 924
+    },
+    "num_exceeding_context": 0,
+    "headroom_at_max_new_tokens": 31652,
+    "largest_prompts": [
+      {
+        "id": "spider_test::444",
+        "db_id": "cre_Students_Information_Systems",
+        "tokens": 924
+      },
+      {
+        "id": "spider_test::461",
+        "db_id": "cre_Students_Information_Systems",
+        "tokens": 920
+      },
+      {
+        "id": "spider_test::443",
+        "db_id": "cre_Students_Information_Systems",
+        "tokens": 919
+      },
+      {
+        "id": "spider_test::462",
+        "db_id": "cre_Students_Information_Systems",
+        "tokens": 919
+      },
+      {
+        "id": "spider_test::441",
+        "db_id": "cre_Students_Information_Systems",
+        "tokens": 917
+      }
+    ]
+  },
+  "gold_sql_tokens": {
+    "count": 2147,
+    "mean": 31.62,
+    "median": 22.0,
+    "std": 23.94,
+    "p90": 62.0,
+    "p95": 77.0,
+    "p99": 121.0,
+    "min": 4,
+    "max": 146
+  },
+  "recommendations": {
+    "direct_max_new_tokens": {
+      "rule": "recommended = round_up_32(max(128, max * 1.25)); from_p99 la phuong an tiet kiem hon nhung co the cat duoi 1% dong dai",
+      "from_p99": 160,
+      "from_max": 192,
+      "recommended": 192
+    },
+    "cot_max_new_tokens": {
+      "recommended": null,
+      "note": "chua co pilot reasoning; chay lai voi --pilot N de do do dai reasoning thuc te."
+    }
+  },
+  "pilot": null
+}

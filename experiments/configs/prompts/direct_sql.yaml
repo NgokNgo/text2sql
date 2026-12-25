@@ -1,0 +1,10 @@
+name: direct_sql
+output_mode: direct
+system: |-
+  You are an SQLite expert. Write one SQLite SELECT query that answers the question using only the given schema. Output only the SQL, no explanation.
+user: |-
+  Database schema:
+  {schema}
+
+  Question: {question}
+  SQL:
