@@ -1,0 +1,1724 @@
+{
+  "meta": {
+    "dataset": "spider_test",
+    "num_examples": 2147,
+    "gold_executable": 2147,
+    "db_root": "D:\\text2sql\\database\\spider",
+    "evaluated_at_utc": "2026-12-25T08:49:08+00:00",
+    "query_timeout_seconds": 10.0,
+    "definitions": {
+      "em": "normalized SQL string exact match: lowercase, collapse whitespace, strip trailing semicolons",
+      "sql_validity": "predicted SQL executes on matching SQLite DB read-only with authorizer SELECT/READ/FUNCTION and timeout",
+      "execution_accuracy": "result comparison: order-sensitive iff gold SQL has top-level ORDER BY; otherwise row multiset; floats rounded 6 decimals; column count and values must match"
+    }
+  },
+  "experiments": {
+    "b0_direct": {
+      "total": 2147,
+      "gold_executable": 2147,
+      "pred_executable": 1981,
+      "sql_validity_count": 1981,
+      "sql_validity_percent": 92.27,
+      "parse_ok_count": 2147,
+      "parse_ok_percent": 100.0,
+      "em_count": 395,
+      "em_percent": 18.4,
+      "ex_count": 1442,
+      "ex_percent": 67.16,
+      "truncated_count": 0,
+      "truncated_percent": 0.0,
+      "truncated_ex_count": 0,
+      "gold_empty_result_count": 54,
+      "ex_count_gold_empty": 28,
+      "ex_percent_gold_empty": 51.85,
+      "ex_count_gold_nonempty": 1414,
+      "ex_percent_gold_nonempty": 67.56,
+      "pred_error_count": 166,
+      "mismatch_count": 539,
+      "error_types": {
+        "no_such_column": 151,
+        "other_error": 9,
+        "no_such_table": 4,
+        "syntax_error": 2
+      },
+      "mismatch_types": {
+        "row_count_mismatch": 285,
+        "value_mismatch": 208,
+        "column_count_mismatch": 46
+      },
+      "error_messages_top": [
+        [
+          "no such column: T2.Name",
+          7
+        ],
+        [
+          "no such column: T2.Id",
+          7
+        ],
+        [
+          "no such column: T2.location",
+          5
+        ],
+        [
+          "misuse of aggregate function COUNT()",
+          4
+        ],
+        [
+          "no such column: T2.Country",
+          3
+        ],
+        [
+          "no such column: oi.quantity",
+          3
+        ],
+        [
+          "no such column: c.Customer_Details",
+          3
+        ],
+        [
+          "no such column: m.University_ID",
+          3
+        ],
+        [
+          "no such column: o.invoice_number",
+          2
+        ],
+        [
+          "no such column: T2.product_size",
+          2
+        ],
+        [
+          "no such column: T2.customer_first_name",
+          2
+        ],
+        [
+          "no such column: Racing_Series",
+          2
+        ],
+        [
+          "no such column: T2.Comments",
+          2
+        ],
+        [
+          "no such column: T2.detention_summary",
+          2
+        ],
+        [
+          "no such column: a.address_type_description",
+          2
+        ]
+      ],
+      "by_kind": {
+        "simple_select": {
+          "total": 318,
+          "pred_executable": 296,
+          "sql_validity_percent": 93.08,
+          "ex_count": 249,
+          "ex_percent": 78.3,
+          "em_count": 82,
+          "em_percent": 25.79,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "order_limit": {
+          "total": 206,
+          "pred_executable": 190,
+          "sql_validity_percent": 92.23,
+          "ex_count": 154,
+          "ex_percent": 74.76,
+          "em_count": 65,
+          "em_percent": 31.55,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "aggregation": {
+          "total": 576,
+          "pred_executable": 547,
+          "sql_validity_percent": 94.97,
+          "ex_count": 406,
+          "ex_percent": 70.49,
+          "em_count": 193,
+          "em_percent": 33.51,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "join": {
+          "total": 701,
+          "pred_executable": 630,
+          "sql_validity_percent": 89.87,
+          "ex_count": 422,
+          "ex_percent": 60.2,
+          "em_count": 1,
+          "em_percent": 0.14,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "nested": {
+          "total": 165,
+          "pred_executable": 154,
+          "sql_validity_percent": 93.33,
+          "ex_count": 123,
+          "ex_percent": 74.55,
+          "em_count": 46,
+          "em_percent": 27.88,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "set_operation": {
+          "total": 181,
+          "pred_executable": 164,
+          "sql_validity_percent": 90.61,
+          "ex_count": 88,
+          "ex_percent": 48.62,
+          "em_count": 8,
+          "em_percent": 4.42,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        }
+      },
+      "by_db": {
+        "aan_1": {
+          "total": 90,
+          "pred_executable": 89,
+          "sql_validity_percent": 98.89,
+          "ex_count": 49,
+          "ex_percent": 54.44,
+          "em_count": 4,
+          "em_percent": 4.44,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "address_1": {
+          "total": 80,
+          "pred_executable": 73,
+          "sql_validity_percent": 91.25,
+          "ex_count": 52,
+          "ex_percent": 65.0,
+          "em_count": 8,
+          "em_percent": 10.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "advertising_agencies": {
+          "total": 90,
+          "pred_executable": 83,
+          "sql_validity_percent": 92.22,
+          "ex_count": 70,
+          "ex_percent": 77.78,
+          "em_count": 10,
+          "em_percent": 11.11,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "art_1": {
+          "total": 114,
+          "pred_executable": 101,
+          "sql_validity_percent": 88.6,
+          "ex_count": 53,
+          "ex_percent": 46.49,
+          "em_count": 12,
+          "em_percent": 10.53,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "bakery_1": {
+          "total": 104,
+          "pred_executable": 84,
+          "sql_validity_percent": 80.77,
+          "ex_count": 42,
+          "ex_percent": 40.38,
+          "em_count": 6,
+          "em_percent": 5.77,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "bbc_channels": {
+          "total": 16,
+          "pred_executable": 15,
+          "sql_validity_percent": 93.75,
+          "ex_count": 12,
+          "ex_percent": 75.0,
+          "em_count": 4,
+          "em_percent": 25.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "bike_racing": {
+          "total": 17,
+          "pred_executable": 17,
+          "sql_validity_percent": 100.0,
+          "ex_count": 12,
+          "ex_percent": 70.59,
+          "em_count": 2,
+          "em_percent": 11.76,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "boat_1": {
+          "total": 78,
+          "pred_executable": 78,
+          "sql_validity_percent": 100.0,
+          "ex_count": 55,
+          "ex_percent": 70.51,
+          "em_count": 20,
+          "em_percent": 25.64,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "book_1": {
+          "total": 78,
+          "pred_executable": 69,
+          "sql_validity_percent": 88.46,
+          "ex_count": 56,
+          "ex_percent": 71.79,
+          "em_count": 7,
+          "em_percent": 8.97,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "book_press": {
+          "total": 44,
+          "pred_executable": 42,
+          "sql_validity_percent": 95.45,
+          "ex_count": 26,
+          "ex_percent": 59.09,
+          "em_count": 8,
+          "em_percent": 18.18,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "book_review": {
+          "total": 21,
+          "pred_executable": 21,
+          "sql_validity_percent": 100.0,
+          "ex_count": 18,
+          "ex_percent": 85.71,
+          "em_count": 8,
+          "em_percent": 38.1,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "car_racing": {
+          "total": 50,
+          "pred_executable": 47,
+          "sql_validity_percent": 94.0,
+          "ex_count": 39,
+          "ex_percent": 78.0,
+          "em_count": 17,
+          "em_percent": 34.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "car_road_race": {
+          "total": 44,
+          "pred_executable": 44,
+          "sql_validity_percent": 100.0,
+          "ex_count": 39,
+          "ex_percent": 88.64,
+          "em_count": 19,
+          "em_percent": 43.18,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "club_leader": {
+          "total": 17,
+          "pred_executable": 17,
+          "sql_validity_percent": 100.0,
+          "ex_count": 13,
+          "ex_percent": 76.47,
+          "em_count": 7,
+          "em_percent": 41.18,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "conference": {
+          "total": 44,
+          "pred_executable": 44,
+          "sql_validity_percent": 100.0,
+          "ex_count": 30,
+          "ex_percent": 68.18,
+          "em_count": 11,
+          "em_percent": 25.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "country_language": {
+          "total": 40,
+          "pred_executable": 38,
+          "sql_validity_percent": 95.0,
+          "ex_count": 31,
+          "ex_percent": 77.5,
+          "em_count": 10,
+          "em_percent": 25.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "cre_Doc_Workflow": {
+          "total": 40,
+          "pred_executable": 39,
+          "sql_validity_percent": 97.5,
+          "ex_count": 37,
+          "ex_percent": 92.5,
+          "em_count": 7,
+          "em_percent": 17.5,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "cre_Doc_and_collections": {
+          "total": 80,
+          "pred_executable": 73,
+          "sql_validity_percent": 91.25,
+          "ex_count": 27,
+          "ex_percent": 33.75,
+          "em_count": 7,
+          "em_percent": 8.75,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "cre_Students_Information_Systems": {
+          "total": 76,
+          "pred_executable": 62,
+          "sql_validity_percent": 81.58,
+          "ex_count": 51,
+          "ex_percent": 67.11,
+          "em_count": 5,
+          "em_percent": 6.58,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "customers_and_orders": {
+          "total": 82,
+          "pred_executable": 80,
+          "sql_validity_percent": 97.56,
+          "ex_count": 70,
+          "ex_percent": 85.37,
+          "em_count": 21,
+          "em_percent": 25.61,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "district_spokesman": {
+          "total": 21,
+          "pred_executable": 18,
+          "sql_validity_percent": 85.71,
+          "ex_count": 16,
+          "ex_percent": 76.19,
+          "em_count": 4,
+          "em_percent": 19.05,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "e_commerce": {
+          "total": 80,
+          "pred_executable": 67,
+          "sql_validity_percent": 83.75,
+          "ex_count": 53,
+          "ex_percent": 66.25,
+          "em_count": 8,
+          "em_percent": 10.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "government_shift": {
+          "total": 40,
+          "pred_executable": 33,
+          "sql_validity_percent": 82.5,
+          "ex_count": 26,
+          "ex_percent": 65.0,
+          "em_count": 5,
+          "em_percent": 12.5,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "headphone_store": {
+          "total": 44,
+          "pred_executable": 42,
+          "sql_validity_percent": 95.45,
+          "ex_count": 29,
+          "ex_percent": 65.91,
+          "em_count": 16,
+          "em_percent": 36.36,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "institution_sports": {
+          "total": 40,
+          "pred_executable": 37,
+          "sql_validity_percent": 92.5,
+          "ex_count": 31,
+          "ex_percent": 77.5,
+          "em_count": 11,
+          "em_percent": 27.5,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "movie_2": {
+          "total": 52,
+          "pred_executable": 48,
+          "sql_validity_percent": 92.31,
+          "ex_count": 27,
+          "ex_percent": 51.92,
+          "em_count": 7,
+          "em_percent": 13.46,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "online_exams": {
+          "total": 40,
+          "pred_executable": 35,
+          "sql_validity_percent": 87.5,
+          "ex_count": 32,
+          "ex_percent": 80.0,
+          "em_count": 16,
+          "em_percent": 40.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "pilot_1": {
+          "total": 82,
+          "pred_executable": 80,
+          "sql_validity_percent": 97.56,
+          "ex_count": 50,
+          "ex_percent": 60.98,
+          "em_count": 19,
+          "em_percent": 23.17,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "planet_1": {
+          "total": 76,
+          "pred_executable": 70,
+          "sql_validity_percent": 92.11,
+          "ex_count": 52,
+          "ex_percent": 68.42,
+          "em_count": 4,
+          "em_percent": 5.26,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "real_estate_rentals": {
+          "total": 72,
+          "pred_executable": 61,
+          "sql_validity_percent": 84.72,
+          "ex_count": 39,
+          "ex_percent": 54.17,
+          "em_count": 8,
+          "em_percent": 11.11,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "region_building": {
+          "total": 40,
+          "pred_executable": 39,
+          "sql_validity_percent": 97.5,
+          "ex_count": 37,
+          "ex_percent": 92.5,
+          "em_count": 16,
+          "em_percent": 40.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "restaurant_bills": {
+          "total": 30,
+          "pred_executable": 30,
+          "sql_validity_percent": 100.0,
+          "ex_count": 27,
+          "ex_percent": 90.0,
+          "em_count": 13,
+          "em_percent": 43.33,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "sing_contest": {
+          "total": 20,
+          "pred_executable": 20,
+          "sql_validity_percent": 100.0,
+          "ex_count": 14,
+          "ex_percent": 70.0,
+          "em_count": 1,
+          "em_percent": 5.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "soccer_3": {
+          "total": 40,
+          "pred_executable": 37,
+          "sql_validity_percent": 92.5,
+          "ex_count": 33,
+          "ex_percent": 82.5,
+          "em_count": 18,
+          "em_percent": 45.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "tv_shows": {
+          "total": 15,
+          "pred_executable": 15,
+          "sql_validity_percent": 100.0,
+          "ex_count": 14,
+          "ex_percent": 93.33,
+          "em_count": 7,
+          "em_percent": 46.67,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "university_rank": {
+          "total": 44,
+          "pred_executable": 39,
+          "sql_validity_percent": 88.64,
+          "ex_count": 33,
+          "ex_percent": 75.0,
+          "em_count": 6,
+          "em_percent": 13.64,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "vehicle_driver": {
+          "total": 42,
+          "pred_executable": 35,
+          "sql_validity_percent": 83.33,
+          "ex_count": 30,
+          "ex_percent": 71.43,
+          "em_count": 4,
+          "em_percent": 9.52,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "vehicle_rent": {
+          "total": 44,
+          "pred_executable": 41,
+          "sql_validity_percent": 93.18,
+          "ex_count": 32,
+          "ex_percent": 72.73,
+          "em_count": 10,
+          "em_percent": 22.73,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "video_game": {
+          "total": 42,
+          "pred_executable": 41,
+          "sql_validity_percent": 97.62,
+          "ex_count": 36,
+          "ex_percent": 85.71,
+          "em_count": 14,
+          "em_percent": 33.33,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "warehouse_1": {
+          "total": 78,
+          "pred_executable": 77,
+          "sql_validity_percent": 98.72,
+          "ex_count": 49,
+          "ex_percent": 62.82,
+          "em_count": 15,
+          "em_percent": 19.23,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        }
+      },
+      "usage": {
+        "prompt_tokens_mean": 336.54,
+        "output_tokens_mean": 36.91,
+        "latency_ms_mean": 526.26,
+        "latency_total_seconds": 1129.9
+      },
+      "predictions_file": "D:\\text2sql\\experiments\\outputs\\b0_direct\\qwen2.5-coder-3b\\spider_test\\t4\\predictions.jsonl",
+      "model": "qwen2.5-coder-3b",
+      "prompt": "direct_sql",
+      "dataset": "spider_test",
+      "summary": {
+        "experiment": "b0_direct",
+        "model": "qwen2.5-coder-3b",
+        "dataset": "spider_test",
+        "prompt": "direct_sql",
+        "output_file": "/kaggle/working/experiments_outputs/b0_direct/qwen2.5-coder-3b/spider_test/t4/predictions.jsonl",
+        "total_examples": 2147,
+        "completed": 2147,
+        "missing": 0,
+        "errors": 0,
+        "parse_ok": 2147,
+        "parse_ok_rate_percent": 100.0,
+        "truncated": 0,
+        "truncated_rate_percent": 0.0,
+        "prompt_tokens": {
+          "count": 2147,
+          "mean": 336.54,
+          "median": 273.0,
+          "std": 195.29,
+          "p90": 576.4,
+          "p95": 900.7,
+          "p99": 909.0,
+          "min": 134,
+          "max": 924
+        },
+        "output_tokens": {
+          "count": 2147,
+          "mean": 36.91,
+          "median": 33.0,
+          "std": 21.85,
+          "p90": 64.0,
+          "p95": 77.0,
+          "p99": 106.54,
+          "min": 4,
+          "max": 160
+        },
+        "latency_ms": {
+          "count": 2147,
+          "mean": 526.26,
+          "median": 476.21,
+          "std": 223.94,
+          "p90": 853.47,
+          "p95": 947.46,
+          "p99": 1270.46,
+          "min": 141.87,
+          "max": 1608.94
+        },
+        "generation": {
+          "do_sample": false,
+          "temperature": null,
+          "top_p": null,
+          "max_new_tokens": 192,
+          "num_return_sequences": 1,
+          "seed": 42
+        },
+        "finished_at": "2026-12-25T07:28:45+00:00"
+      }
+    },
+    "b1_cot": {
+      "total": 2147,
+      "gold_executable": 2147,
+      "pred_executable": 1915,
+      "sql_validity_count": 1915,
+      "sql_validity_percent": 89.19,
+      "parse_ok_count": 2147,
+      "parse_ok_percent": 100.0,
+      "em_count": 344,
+      "em_percent": 16.02,
+      "ex_count": 1331,
+      "ex_percent": 61.99,
+      "truncated_count": 6,
+      "truncated_percent": 0.28,
+      "truncated_ex_count": 0,
+      "gold_empty_result_count": 54,
+      "ex_count_gold_empty": 25,
+      "ex_percent_gold_empty": 46.3,
+      "ex_count_gold_nonempty": 1306,
+      "ex_percent_gold_nonempty": 62.4,
+      "pred_error_count": 232,
+      "mismatch_count": 584,
+      "error_types": {
+        "no_such_column": 204,
+        "no_such_table": 13,
+        "other_error": 10,
+        "syntax_error": 5
+      },
+      "mismatch_types": {
+        "row_count_mismatch": 309,
+        "value_mismatch": 205,
+        "column_count_mismatch": 70
+      },
+      "error_messages_top": [
+        [
+          "no such column: T2.Name",
+          6
+        ],
+        [
+          "no such column: T1.Receipt",
+          5
+        ],
+        [
+          "no such column: T2.product_id",
+          4
+        ],
+        [
+          "near \"INNER\": syntax error",
+          4
+        ],
+        [
+          "no such column: T2.name",
+          4
+        ],
+        [
+          "no such column: T2.location",
+          4
+        ],
+        [
+          "no such table: cyclists",
+          4
+        ],
+        [
+          "no such column: T3.PackageNumber",
+          4
+        ],
+        [
+          "no such table: Comments",
+          3
+        ],
+        [
+          "no such column: T2.Institution_ID",
+          3
+        ],
+        [
+          "no such column: T2.feature_name",
+          3
+        ],
+        [
+          "no such column: T1.Item",
+          3
+        ],
+        [
+          "no such column: r.Receipt",
+          3
+        ],
+        [
+          "no such column: T1.Team_ID",
+          3
+        ],
+        [
+          "no such column: T2.Country",
+          2
+        ]
+      ],
+      "by_kind": {
+        "simple_select": {
+          "total": 318,
+          "pred_executable": 302,
+          "sql_validity_percent": 94.97,
+          "ex_count": 226,
+          "ex_percent": 71.07,
+          "em_count": 76,
+          "em_percent": 23.9,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "order_limit": {
+          "total": 206,
+          "pred_executable": 194,
+          "sql_validity_percent": 94.17,
+          "ex_count": 163,
+          "ex_percent": 79.13,
+          "em_count": 72,
+          "em_percent": 34.95,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "aggregation": {
+          "total": 576,
+          "pred_executable": 544,
+          "sql_validity_percent": 94.44,
+          "ex_count": 376,
+          "ex_percent": 65.28,
+          "em_count": 173,
+          "em_percent": 30.03,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "join": {
+          "total": 701,
+          "pred_executable": 581,
+          "sql_validity_percent": 82.88,
+          "ex_count": 394,
+          "ex_percent": 56.21,
+          "em_count": 1,
+          "em_percent": 0.14,
+          "truncated": 1,
+          "truncated_percent": 0.14
+        },
+        "nested": {
+          "total": 165,
+          "pred_executable": 150,
+          "sql_validity_percent": 90.91,
+          "ex_count": 100,
+          "ex_percent": 60.61,
+          "em_count": 16,
+          "em_percent": 9.7,
+          "truncated": 1,
+          "truncated_percent": 0.61
+        },
+        "set_operation": {
+          "total": 181,
+          "pred_executable": 144,
+          "sql_validity_percent": 79.56,
+          "ex_count": 72,
+          "ex_percent": 39.78,
+          "em_count": 6,
+          "em_percent": 3.31,
+          "truncated": 4,
+          "truncated_percent": 2.21
+        }
+      },
+      "by_db": {
+        "aan_1": {
+          "total": 90,
+          "pred_executable": 80,
+          "sql_validity_percent": 88.89,
+          "ex_count": 44,
+          "ex_percent": 48.89,
+          "em_count": 4,
+          "em_percent": 4.44,
+          "truncated": 2,
+          "truncated_percent": 2.22
+        },
+        "address_1": {
+          "total": 80,
+          "pred_executable": 73,
+          "sql_validity_percent": 91.25,
+          "ex_count": 46,
+          "ex_percent": 57.5,
+          "em_count": 8,
+          "em_percent": 10.0,
+          "truncated": 1,
+          "truncated_percent": 1.25
+        },
+        "advertising_agencies": {
+          "total": 90,
+          "pred_executable": 82,
+          "sql_validity_percent": 91.11,
+          "ex_count": 71,
+          "ex_percent": 78.89,
+          "em_count": 13,
+          "em_percent": 14.44,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "art_1": {
+          "total": 114,
+          "pred_executable": 105,
+          "sql_validity_percent": 92.11,
+          "ex_count": 41,
+          "ex_percent": 35.96,
+          "em_count": 4,
+          "em_percent": 3.51,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "bakery_1": {
+          "total": 104,
+          "pred_executable": 75,
+          "sql_validity_percent": 72.12,
+          "ex_count": 34,
+          "ex_percent": 32.69,
+          "em_count": 5,
+          "em_percent": 4.81,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "bbc_channels": {
+          "total": 16,
+          "pred_executable": 16,
+          "sql_validity_percent": 100.0,
+          "ex_count": 14,
+          "ex_percent": 87.5,
+          "em_count": 6,
+          "em_percent": 37.5,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "bike_racing": {
+          "total": 17,
+          "pred_executable": 13,
+          "sql_validity_percent": 76.47,
+          "ex_count": 12,
+          "ex_percent": 70.59,
+          "em_count": 3,
+          "em_percent": 17.65,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "boat_1": {
+          "total": 78,
+          "pred_executable": 76,
+          "sql_validity_percent": 97.44,
+          "ex_count": 51,
+          "ex_percent": 65.38,
+          "em_count": 15,
+          "em_percent": 19.23,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "book_1": {
+          "total": 78,
+          "pred_executable": 67,
+          "sql_validity_percent": 85.9,
+          "ex_count": 57,
+          "ex_percent": 73.08,
+          "em_count": 9,
+          "em_percent": 11.54,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "book_press": {
+          "total": 44,
+          "pred_executable": 41,
+          "sql_validity_percent": 93.18,
+          "ex_count": 25,
+          "ex_percent": 56.82,
+          "em_count": 7,
+          "em_percent": 15.91,
+          "truncated": 1,
+          "truncated_percent": 2.27
+        },
+        "book_review": {
+          "total": 21,
+          "pred_executable": 21,
+          "sql_validity_percent": 100.0,
+          "ex_count": 17,
+          "ex_percent": 80.95,
+          "em_count": 9,
+          "em_percent": 42.86,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "car_racing": {
+          "total": 50,
+          "pred_executable": 44,
+          "sql_validity_percent": 88.0,
+          "ex_count": 35,
+          "ex_percent": 70.0,
+          "em_count": 7,
+          "em_percent": 14.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "car_road_race": {
+          "total": 44,
+          "pred_executable": 41,
+          "sql_validity_percent": 93.18,
+          "ex_count": 35,
+          "ex_percent": 79.55,
+          "em_count": 13,
+          "em_percent": 29.55,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "club_leader": {
+          "total": 17,
+          "pred_executable": 14,
+          "sql_validity_percent": 82.35,
+          "ex_count": 11,
+          "ex_percent": 64.71,
+          "em_count": 5,
+          "em_percent": 29.41,
+          "truncated": 1,
+          "truncated_percent": 5.88
+        },
+        "conference": {
+          "total": 44,
+          "pred_executable": 40,
+          "sql_validity_percent": 90.91,
+          "ex_count": 30,
+          "ex_percent": 68.18,
+          "em_count": 8,
+          "em_percent": 18.18,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "country_language": {
+          "total": 40,
+          "pred_executable": 38,
+          "sql_validity_percent": 95.0,
+          "ex_count": 28,
+          "ex_percent": 70.0,
+          "em_count": 12,
+          "em_percent": 30.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "cre_Doc_Workflow": {
+          "total": 40,
+          "pred_executable": 40,
+          "sql_validity_percent": 100.0,
+          "ex_count": 38,
+          "ex_percent": 95.0,
+          "em_count": 6,
+          "em_percent": 15.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "cre_Doc_and_collections": {
+          "total": 80,
+          "pred_executable": 59,
+          "sql_validity_percent": 73.75,
+          "ex_count": 28,
+          "ex_percent": 35.0,
+          "em_count": 6,
+          "em_percent": 7.5,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "cre_Students_Information_Systems": {
+          "total": 76,
+          "pred_executable": 62,
+          "sql_validity_percent": 81.58,
+          "ex_count": 41,
+          "ex_percent": 53.95,
+          "em_count": 6,
+          "em_percent": 7.89,
+          "truncated": 1,
+          "truncated_percent": 1.32
+        },
+        "customers_and_orders": {
+          "total": 82,
+          "pred_executable": 73,
+          "sql_validity_percent": 89.02,
+          "ex_count": 59,
+          "ex_percent": 71.95,
+          "em_count": 25,
+          "em_percent": 30.49,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "district_spokesman": {
+          "total": 21,
+          "pred_executable": 21,
+          "sql_validity_percent": 100.0,
+          "ex_count": 15,
+          "ex_percent": 71.43,
+          "em_count": 3,
+          "em_percent": 14.29,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "e_commerce": {
+          "total": 80,
+          "pred_executable": 63,
+          "sql_validity_percent": 78.75,
+          "ex_count": 47,
+          "ex_percent": 58.75,
+          "em_count": 6,
+          "em_percent": 7.5,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "government_shift": {
+          "total": 40,
+          "pred_executable": 36,
+          "sql_validity_percent": 90.0,
+          "ex_count": 20,
+          "ex_percent": 50.0,
+          "em_count": 1,
+          "em_percent": 2.5,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "headphone_store": {
+          "total": 44,
+          "pred_executable": 42,
+          "sql_validity_percent": 95.45,
+          "ex_count": 23,
+          "ex_percent": 52.27,
+          "em_count": 10,
+          "em_percent": 22.73,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "institution_sports": {
+          "total": 40,
+          "pred_executable": 35,
+          "sql_validity_percent": 87.5,
+          "ex_count": 29,
+          "ex_percent": 72.5,
+          "em_count": 13,
+          "em_percent": 32.5,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "movie_2": {
+          "total": 52,
+          "pred_executable": 50,
+          "sql_validity_percent": 96.15,
+          "ex_count": 31,
+          "ex_percent": 59.62,
+          "em_count": 6,
+          "em_percent": 11.54,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "online_exams": {
+          "total": 40,
+          "pred_executable": 36,
+          "sql_validity_percent": 90.0,
+          "ex_count": 32,
+          "ex_percent": 80.0,
+          "em_count": 14,
+          "em_percent": 35.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "pilot_1": {
+          "total": 82,
+          "pred_executable": 82,
+          "sql_validity_percent": 100.0,
+          "ex_count": 53,
+          "ex_percent": 64.63,
+          "em_count": 19,
+          "em_percent": 23.17,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "planet_1": {
+          "total": 76,
+          "pred_executable": 63,
+          "sql_validity_percent": 82.89,
+          "ex_count": 43,
+          "ex_percent": 56.58,
+          "em_count": 4,
+          "em_percent": 5.26,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "real_estate_rentals": {
+          "total": 72,
+          "pred_executable": 54,
+          "sql_validity_percent": 75.0,
+          "ex_count": 28,
+          "ex_percent": 38.89,
+          "em_count": 9,
+          "em_percent": 12.5,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "region_building": {
+          "total": 40,
+          "pred_executable": 39,
+          "sql_validity_percent": 97.5,
+          "ex_count": 36,
+          "ex_percent": 90.0,
+          "em_count": 19,
+          "em_percent": 47.5,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "restaurant_bills": {
+          "total": 30,
+          "pred_executable": 30,
+          "sql_validity_percent": 100.0,
+          "ex_count": 27,
+          "ex_percent": 90.0,
+          "em_count": 11,
+          "em_percent": 36.67,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "sing_contest": {
+          "total": 20,
+          "pred_executable": 17,
+          "sql_validity_percent": 85.0,
+          "ex_count": 14,
+          "ex_percent": 70.0,
+          "em_count": 1,
+          "em_percent": 5.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "soccer_3": {
+          "total": 40,
+          "pred_executable": 38,
+          "sql_validity_percent": 95.0,
+          "ex_count": 35,
+          "ex_percent": 87.5,
+          "em_count": 12,
+          "em_percent": 30.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "tv_shows": {
+          "total": 15,
+          "pred_executable": 14,
+          "sql_validity_percent": 93.33,
+          "ex_count": 14,
+          "ex_percent": 93.33,
+          "em_count": 6,
+          "em_percent": 40.0,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "university_rank": {
+          "total": 44,
+          "pred_executable": 38,
+          "sql_validity_percent": 86.36,
+          "ex_count": 25,
+          "ex_percent": 56.82,
+          "em_count": 3,
+          "em_percent": 6.82,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "vehicle_driver": {
+          "total": 42,
+          "pred_executable": 37,
+          "sql_validity_percent": 88.1,
+          "ex_count": 26,
+          "ex_percent": 61.9,
+          "em_count": 5,
+          "em_percent": 11.9,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "vehicle_rent": {
+          "total": 44,
+          "pred_executable": 44,
+          "sql_validity_percent": 100.0,
+          "ex_count": 36,
+          "ex_percent": 81.82,
+          "em_count": 10,
+          "em_percent": 22.73,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "video_game": {
+          "total": 42,
+          "pred_executable": 39,
+          "sql_validity_percent": 92.86,
+          "ex_count": 30,
+          "ex_percent": 71.43,
+          "em_count": 8,
+          "em_percent": 19.05,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        },
+        "warehouse_1": {
+          "total": 78,
+          "pred_executable": 77,
+          "sql_validity_percent": 98.72,
+          "ex_count": 50,
+          "ex_percent": 64.1,
+          "em_count": 13,
+          "em_percent": 16.67,
+          "truncated": 0,
+          "truncated_percent": 0.0
+        }
+      },
+      "usage": {
+        "prompt_tokens_mean": 359.51,
+        "output_tokens_mean": 202.76,
+        "latency_ms_mean": 2423.76,
+        "latency_total_seconds": 5203.8
+      },
+      "predictions_file": "D:\\text2sql\\experiments\\outputs\\b1_cot\\qwen2.5-coder-3b\\spider_test\\t4\\predictions.jsonl",
+      "model": "qwen2.5-coder-3b",
+      "prompt": "cot_sql",
+      "dataset": "spider_test",
+      "summary": {
+        "experiment": "b1_cot",
+        "model": "qwen2.5-coder-3b",
+        "dataset": "spider_test",
+        "prompt": "cot_sql",
+        "output_file": "/kaggle/working/experiments_outputs/b1_cot/qwen2.5-coder-3b/spider_test/t4/predictions.jsonl",
+        "total_examples": 2147,
+        "completed": 2147,
+        "missing": 0,
+        "errors": 0,
+        "parse_ok": 2147,
+        "parse_ok_rate_percent": 100.0,
+        "truncated": 6,
+        "truncated_rate_percent": 0.28,
+        "prompt_tokens": {
+          "count": 2147,
+          "mean": 359.51,
+          "median": 296.0,
+          "std": 195.29,
+          "p90": 599.0,
+          "p95": 923.7,
+          "p99": 932.0,
+          "min": 157,
+          "max": 947
+        },
+        "output_tokens": {
+          "count": 2147,
+          "mean": 202.76,
+          "median": 194.0,
+          "std": 92.78,
+          "p90": 329.0,
+          "p95": 363.0,
+          "p99": 450.08,
+          "min": 35,
+          "max": 512
+        },
+        "latency_ms": {
+          "count": 2147,
+          "mean": 2423.76,
+          "median": 2361.93,
+          "std": 695.68,
+          "p90": 3348.13,
+          "p95": 3691.48,
+          "p99": 4350.75,
+          "min": 1005.58,
+          "max": 5605.36
+        },
+        "generation": {
+          "do_sample": false,
+          "temperature": null,
+          "top_p": null,
+          "max_new_tokens": 512,
+          "num_return_sequences": 1,
+          "seed": 42
+        },
+        "finished_at": "2026-12-25T08:36:39+00:00"
+      }
+    }
+  },
+  "comparison": {
+    "first": "b0_direct",
+    "second": "b1_cot",
+    "total": 2147,
+    "both_correct": 1168,
+    "only_first": 274,
+    "only_second": 163,
+    "neither": 542,
+    "delta_ex_pp": -5.17,
+    "delta_em_pp": -2.38,
+    "examples_only_first": [
+      {
+        "id": "spider_test::9",
+        "db_id": "soccer_3",
+        "question": "Return the names of players in order of count of wins, ascending.",
+        "gold_sql": "SELECT Name FROM player ORDER BY Wins_count ASC",
+        "pred_sql_a": "SELECT Name FROM player ORDER BY Wins_count ASC",
+        "pred_sql_b": "SELECT p.Name\nFROM player p\nJOIN club c ON p.Club_ID = c.Club_ID\nGROUP BY p.Name\nORDER BY COUNT(p.Wins_count) ASC",
+        "error_b": "value_mismatch"
+      },
+      {
+        "id": "spider_test::22",
+        "db_id": "soccer_3",
+        "question": "Show names of clubs in descending order of average earnings of players belonging.",
+        "gold_sql": "SELECT T1.Name FROM club AS T1 JOIN player AS T2 ON T1.Club_ID  =  T2.Club_ID GROUP BY T1.Club_ID ORDER BY avg(T2.Earnings) DESC",
+        "pred_sql_a": "SELECT c.Name\nFROM club c\nJOIN player p ON c.Club_ID = p.Club_ID\nGROUP BY c.Name\nORDER BY AVG(p.Earnings) DESC",
+        "pred_sql_b": "SELECT c.Name, AVG(p.Earnings) AS Average_Earnings\nFROM club c\nJOIN player p ON c.Club_ID = p.Club_ID\nGROUP BY c.Club_ID\nORDER BY Average_Earnings DESC",
+        "error_b": "column_count_mismatch"
+      },
+      {
+        "id": "spider_test::40",
+        "db_id": "e_commerce",
+        "question": "List the id, first name and last name of the customers who both have placed more than 2 orders and have bought at least 3 items.",
+        "gold_sql": "SELECT T1.customer_id ,  T1.customer_first_name ,  T1.customer_last_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id  =  T2.customer_id GROUP BY T1.customer_id HAVING count(*)  >  2 INTERSECT SELECT T1.customer_id ,  T1.customer_first_name ,  T1.customer_last_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id  =  T2.customer_id JOIN Order_items AS T3 ON T2.order_id  =  T3.order_id GROUP BY T1.customer_id HAVING count(*)  >= 3",
+        "pred_sql_a": "SELECT DISTINCT c.customer_id, c.customer_first_name, c.customer_last_name\nFROM Customers c\nJOIN Orders o ON c.customer_id = o.customer_id\nGROUP BY c.customer_id\nHAVING COUNT(o.order_id) > 2 AND (\n    SELECT COUNT(order_item_id)\n    FROM Order_Items oi\n    WHERE oi.order_id IN (SELECT order_id FROM Orders WHERE customer_id = c.customer_id)\n) >= 3",
+        "pred_sql_b": "SELECT customer_id, customer_first_name, customer_last_name\nFROM (\n    SELECT C.customer_id, C.customer_first_name, C.customer_last_name, COUNT(OI.order_item_id) AS item_count\n    FROM Customers C\n    JOIN Orders O ON C.customer_id = O.customer_id\n    JOIN Order_Items OI ON O.order_id = OI.order_id\n    GROUP BY C.customer_id, C.customer_first_name, C.customer_last_name\n)\nWHERE item_count >= 3 AND COUNT(order_id) > 2",
+        "error_b": "no such column: order_id"
+      },
+      {
+        "id": "spider_test::43",
+        "db_id": "e_commerce",
+        "question": "For every order, how many products does it contain, and what are the orders' statuses and ids?",
+        "gold_sql": "SELECT T1.order_id ,  T1.order_status_code ,  count(*) FROM Orders AS T1 JOIN Order_items AS T2 ON T1.order_id  =  T2.order_id GROUP BY T1.order_id",
+        "pred_sql_a": "SELECT \n    o.order_id,\n    o.order_status_code,\n    COUNT(oi.product_id) AS product_count\nFROM \n    Orders o\nJOIN \n    Order_Items oi ON o.order_id = oi.order_id\nGROUP BY \n    o.order_id, o.order_status_code",
+        "pred_sql_b": "SELECT T1.order_status_code, T1.order_id, COUNT(T2.product_id) AS product_count\nFROM Orders AS T1\nJOIN Order_Items AS T2 ON T1.order_id = T2.order_id\nJOIN Products AS T3 ON T2.product_id = T3.product_id\nGROUP BY T1.order_id",
+        "error_b": "value_mismatch"
+      },
+      {
+        "id": "spider_test::48",
+        "db_id": "e_commerce",
+        "question": "What are the id, name, price and color of the products which have not been ordered for at least twice?",
+        "gold_sql": "SELECT product_id ,  product_name ,  product_price ,  product_color FROM Products EXCEPT SELECT T1.product_id ,  T1.product_name ,  T1.product_price ,  T1.product_color FROM Products AS T1 JOIN Order_items AS T2 ON T1.product_id  =  T2.product_id JOIN Orders AS T3 ON T2.order_id  =  T3.order_id GROUP BY T1.product_id HAVING count(*)  >=  2",
+        "pred_sql_a": "SELECT p.product_id, p.product_name, p.product_price, p.product_color\nFROM Products p\nWHERE p.product_id NOT IN (\n    SELECT oi.product_id\n    FROM Order_Items oi\n    GROUP BY oi.product_id\n    HAVING COUNT(oi.order_id) >= 2\n)",
+        "pred_sql_b": "SELECT product_id, product_name, product_price, product_color\nFROM Products\nWHERE product_id IN (\n    SELECT product_id\n    FROM Order_Items\n    GROUP BY product_id\n    HAVING COUNT(order_id) >= 2\n)",
+        "error_b": "row_count_mismatch"
+      },
+      {
+        "id": "spider_test::57",
+        "db_id": "e_commerce",
+        "question": "What is the payment method that most customers use?",
+        "gold_sql": "SELECT Payment_method_code FROM Customer_Payment_Methods GROUP BY Payment_method_code ORDER BY count(*) DESC LIMIT 1",
+        "pred_sql_a": "SELECT payment_method_code FROM Customer_Payment_Methods GROUP BY payment_method_code ORDER BY COUNT(*) DESC LIMIT 1",
+        "pred_sql_b": "SELECT payment_method_code, COUNT(*) AS payment_method_count\nFROM Customers\nJOIN Customer_Payment_Methods ON Customers.customer_id = Customer_Payment_Methods.customer_id\nGROUP BY payment_method_code\nORDER BY payment_method_count DESC\nLIMIT 1",
+        "error_b": "column_count_mismatch"
+      },
+      {
+        "id": "spider_test::58",
+        "db_id": "e_commerce",
+        "question": "How many number of products does each gender of customers buy? List the gender and the number",
+        "gold_sql": "SELECT T1.gender_code ,  count(*) FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id  =  T2.customer_id JOIN Order_items AS T3 ON T2.order_id  =  T3.order_id GROUP BY T1.gender_code",
+        "pred_sql_a": "SELECT \n    c.gender_code,\n    COUNT(p.product_id) AS number_of_products\nFROM \n    Customers c\nJOIN \n    Orders o ON c.customer_id = o.customer_id\nJOIN \n    Order_Items oi ON o.order_id = oi.order_id\nJOIN \n    Products p ON oi.product_id = p.product_id\nGROUP BY \n    c.gender_code",
+        "pred_sql_b": "SELECT T2.gender_code, COUNT(T1.order_id) AS number_of_products\nFROM Orders AS T1\nJOIN Customers AS T2 ON T1.customer_id = T2.customer_id\nGROUP BY T2.gender_code",
+        "error_b": "value_mismatch"
+      },
+      {
+        "id": "spider_test::59",
+        "db_id": "e_commerce",
+        "question": "How many products does each gender buy?",
+        "gold_sql": "SELECT T1.gender_code ,  count(*) FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id  =  T2.customer_id JOIN Order_items AS T3 ON T2.order_id  =  T3.order_id GROUP BY T1.gender_code",
+        "pred_sql_a": "SELECT Customers.gender_code, COUNT(Products.product_id) AS product_count\nFROM Customers\nJOIN Orders ON Customers.customer_id = Orders.customer_id\nJOIN Order_Items ON Orders.order_id = Order_Items.order_id\nJOIN Products ON Order_Items.product_id = Products.product_id\nGROUP BY Customers.gender_code",
+        "pred_sql_b": "SELECT \n    T1.gender_code,\n    COUNT(T2.order_item_id) AS product_count\nFROM \n    Customers AS T1\nJOIN \n    Orders AS T2 ON T1.customer_id = T2.customer_id\nGROUP BY \n    T1.gender_code",
+        "error_b": "no such column: T2.order_item_id"
+      },
+      {
+        "id": "spider_test::91",
+        "db_id": "e_commerce",
+        "question": "What is the number of products that have not been ordered yet?",
+        "gold_sql": "SELECT count(*) FROM Products WHERE product_id NOT IN ( SELECT product_id FROM Order_items )",
+        "pred_sql_a": "SELECT COUNT(product_id) FROM Products WHERE product_id NOT IN (SELECT product_id FROM Order_Items)",
+        "pred_sql_b": "SELECT COUNT(T1.product_id) AS total_products,\n       COUNT(T2.product_id) AS ordered_products\nFROM Products AS T1\nLEFT JOIN Order_Items AS T2 ON T1.product_id = T2.product_id",
+        "error_b": "column_count_mismatch"
+      },
+      {
+        "id": "spider_test::96",
+        "db_id": "e_commerce",
+        "question": "List the address, town and county information of the customers who live in the USA.",
+        "gold_sql": "SELECT address_line_1 ,  town_city ,  county FROM Customers WHERE Country  =  'USA'",
+        "pred_sql_a": "SELECT address_line_1, town_city, county FROM Customers WHERE country = 'USA'",
+        "pred_sql_b": "SELECT T1.address_line_1, T1.town_city, T1.county FROM Customers AS T1 INNER JOIN Address AS T2 ON T1.customer_id = T2.customer_id WHERE T1.country = 'USA'",
+        "error_b": "no such table: Address"
+      }
+    ],
+    "examples_only_second": [
+      {
+        "id": "spider_test::12",
+        "db_id": "soccer_3",
+        "question": "What are the distinct countries of players with earnings higher than 1200000?",
+        "gold_sql": "SELECT DISTINCT Country FROM player WHERE Earnings  >  1200000",
+        "pred_sql_a": "SELECT DISTINCT T2.Country FROM player AS T1 INNER JOIN club AS T2 ON T1.Club_ID = T2.Club_ID WHERE T1.Earnings > 1200000",
+        "pred_sql_b": "SELECT DISTINCT T1.Country FROM player AS T1 INNER JOIN club AS T2 ON T1.Club_ID = T2.Club_ID WHERE T1.Earnings > 1200000",
+        "error_a": "no such column: T2.Country"
+      },
+      {
+        "id": "spider_test::18",
+        "db_id": "soccer_3",
+        "question": "Show names of clubs that have players with more than 2 win counts.",
+        "gold_sql": "SELECT T1.Name FROM club AS T1 JOIN player AS T2 ON T1.Club_ID  =  T2.Club_ID WHERE T2.Wins_count  >  2",
+        "pred_sql_a": "SELECT DISTINCT c.Name \nFROM club c \nJOIN player p ON c.Club_ID = p.Club_ID \nGROUP BY c.Club_ID \nHAVING COUNT(p.Wins_count) > 2",
+        "pred_sql_b": "SELECT T1.Name FROM club AS T1 INNER JOIN player AS T2 ON T1.Club_ID = T2.Club_ID WHERE T2.Wins_count > 2",
+        "error_a": "row_count_mismatch"
+      },
+      {
+        "id": "spider_test::19",
+        "db_id": "soccer_3",
+        "question": "What are the names of clubs that have players who have won more than twice?",
+        "gold_sql": "SELECT T1.Name FROM club AS T1 JOIN player AS T2 ON T1.Club_ID  =  T2.Club_ID WHERE T2.Wins_count  >  2",
+        "pred_sql_a": "SELECT DISTINCT c.Name \nFROM club c \nJOIN player p ON c.Club_ID = p.Club_ID \nGROUP BY c.Club_ID \nHAVING COUNT(p.Wins_count) > 2",
+        "pred_sql_b": "SELECT T1.Name FROM club AS T1 INNER JOIN player AS T2 ON T1.Club_ID = T2.Club_ID GROUP BY T1.Name HAVING SUM(CASE WHEN T2.Wins_count > 2 THEN 1 ELSE 0 END) > 0",
+        "error_a": "row_count_mismatch"
+      },
+      {
+        "id": "spider_test::23",
+        "db_id": "soccer_3",
+        "question": "What are the names of clubs, ordered descending by the average earnings of players within each?",
+        "gold_sql": "SELECT T1.Name FROM club AS T1 JOIN player AS T2 ON T1.Club_ID  =  T2.Club_ID GROUP BY T1.Club_ID ORDER BY avg(T2.Earnings) DESC",
+        "pred_sql_a": "SELECT c.Name, AVG(p.Earnings) AS Average_Earnings\nFROM club c\nJOIN player p ON c.Club_ID = p.Club_ID\nGROUP BY c.Name\nORDER BY Average_Earnings DESC",
+        "pred_sql_b": "SELECT T2.Name FROM player AS T1 INNER JOIN club AS T2 ON T1.Club_ID = T2.Club_ID GROUP BY T1.Club_ID ORDER BY AVG(T1.Earnings) DESC",
+        "error_a": "column_count_mismatch"
+      },
+      {
+        "id": "spider_test::52",
+        "db_id": "e_commerce",
+        "question": "Which product are listed in orders most frequently? List the id, product name and price.",
+        "gold_sql": "SELECT T1.product_id ,  T1.product_name ,  T1.product_price FROM Products AS T1 JOIN Order_items AS T2 ON T1.product_id  =  T2.product_id GROUP BY T1.product_id ORDER BY count(*) DESC LIMIT 1",
+        "pred_sql_a": "SELECT p.product_id, p.product_name, p.product_price\nFROM Products p\nJOIN Order_Items oi ON p.product_id = oi.product_id\nGROUP BY p.product_id, p.product_name, p.product_price\nORDER BY COUNT(oi.order_item_id) DESC\nLIMIT 1",
+        "pred_sql_b": "SELECT p.product_id, p.product_name, p.product_price\nFROM Products p\nJOIN Order_Items oi ON p.product_id = oi.product_id\nGROUP BY p.product_id\nORDER BY COUNT(*) DESC\nLIMIT 1",
+        "error_a": "value_mismatch"
+      },
+      {
+        "id": "spider_test::65",
+        "db_id": "e_commerce",
+        "question": "What are the statuses, dates, and shipment dates for all invoices?",
+        "gold_sql": "SELECT T1.invoice_status_code ,  T1.invoice_date ,  T2.shipment_date FROM Invoices AS T1 JOIN Shipments AS T2 ON T1.invoice_number  =  T2.invoice_number",
+        "pred_sql_a": "SELECT \n    i.invoice_status_code,\n    i.invoice_date,\n    s.shipment_date\nFROM \n    Invoices i\nLEFT JOIN \n    Shipments s ON i.invoice_number = s.invoice_number",
+        "pred_sql_b": "SELECT i.invoice_status_code, i.invoice_date, s.shipment_date\nFROM Invoices i\nJOIN Shipments s ON i.invoice_number = s.invoice_number",
+        "error_a": "row_count_mismatch"
+      },
+      {
+        "id": "spider_test::99",
+        "db_id": "e_commerce",
+        "question": "What are the first names of all buyers and what products did they buy? List them in pairs.",
+        "gold_sql": "SELECT T1.customer_first_name ,  T4.product_name FROM Customers AS T1 JOIN Orders AS T2 ON T1.customer_id  =  T2.customer_id JOIN Order_items AS T3 ON T2.order_id  =  T3.order_id JOIN Products AS T4 ON T3.product_id  =  T4.product_id",
+        "pred_sql_a": "SELECT T2.customer_first_name, T3.product_name FROM Order_Items AS T1 INNER JOIN Orders AS T2 ON T1.order_id = T2.order_id INNER JOIN Products AS T3 ON T1.product_id = T3.product_id",
+        "pred_sql_b": "SELECT c.customer_first_name, p.product_name\nFROM Customers c\nJOIN Orders o ON c.customer_id = o.customer_id\nJOIN Order_Items oi ON o.order_id = oi.order_id\nJOIN Products p ON oi.product_id = p.product_id",
+        "error_a": "no such column: T2.customer_first_name"
+      },
+      {
+        "id": "spider_test::124",
+        "db_id": "bbc_channels",
+        "question": "List all program titles in the order of starting year. List the most recent one first.",
+        "gold_sql": "SELECT title FROM program ORDER BY start_year DESC",
+        "pred_sql_a": "SELECT T2.Title FROM director_admin AS T1 INNER JOIN program AS T2 ON T1.Director_ID = T2.Director_ID ORDER BY T2.Start_Year DESC",
+        "pred_sql_b": "SELECT Title FROM program ORDER BY Start_Year DESC",
+        "error_a": "row_count_mismatch"
+      },
+      {
+        "id": "spider_test::125",
+        "db_id": "bbc_channels",
+        "question": "Which director is in charge of the most programs?",
+        "gold_sql": "SELECT t2.name FROM program AS t1 JOIN director AS t2 ON t1.director_id  =  t2.director_id GROUP BY t1.director_id ORDER BY count(*) DESC LIMIT 1",
+        "pred_sql_a": "SELECT d.Name\nFROM director d\nJOIN director_admin da ON d.Director_ID = da.Director_ID\nGROUP BY d.Director_ID\nORDER BY COUNT(da.Channel_ID) DESC\nLIMIT 1",
+        "pred_sql_b": "SELECT d.Name\nFROM director d\nJOIN program p ON d.Director_ID = p.Director_ID\nGROUP BY d.Director_ID\nORDER BY COUNT(*) DESC\nLIMIT 1",
+        "error_a": "value_mismatch"
+      },
+      {
+        "id": "spider_test::126",
+        "db_id": "bbc_channels",
+        "question": "Find the name and age of the director who is in charge of the most programs?",
+        "gold_sql": "SELECT t2.name ,  t2.age FROM program AS t1 JOIN director AS t2 ON t1.director_id  =  t2.director_id GROUP BY t1.director_id ORDER BY count(*) DESC LIMIT 1",
+        "pred_sql_a": "SELECT d.Name, d.Age\nFROM director d\nJOIN director_admin da ON d.Director_ID = da.Director_ID\nGROUP BY d.Director_ID\nORDER BY COUNT(da.Program_ID) DESC\nLIMIT 1",
+        "pred_sql_b": "SELECT T2.Name, T2.Age FROM program AS T1 INNER JOIN director AS T2 ON T1.Director_ID = T2.Director_ID GROUP BY T2.Director_ID ORDER BY COUNT(T1.Program_ID) DESC LIMIT 1",
+        "error_a": "no such column: da.Program_ID"
+      }
+    ]
+  },
+  "failure_examples": {
+    "b0_direct": [
+      {
+        "id": "spider_test::1041",
+        "db_id": "aan_1",
+        "question": "Find the number of papers published in different conferences each year.",
+        "gold_sql": "SELECT count(*) ,  venue ,  YEAR FROM Paper GROUP BY venue ,  YEAR",
+        "pred_sql": "SELECT COUNT(DISTINCT T2.paper_id), T1.year\nFROM Venue AS T1\nJOIN Paper AS T2 ON T1.venue_id = T2.venue_id\nGROUP BY T1.year",
+        "pred_error": "no such table: Venue",
+        "mismatch_type": null,
+        "kind": "aggregation"
+      },
+      {
+        "id": "spider_test::109",
+        "db_id": "e_commerce",
+        "question": "What is the date of all orders that have been placed by customers with at least 2 payment methods?",
+        "gold_sql": "SELECT date_order_placed FROM Orders WHERE customer_id IN ( SELECT T1.customer_id FROM Customers AS T1 JOIN Customer_Payment_Methods AS T2 ON T1.customer_id  =  T2.customer_id GROUP BY T1.customer_id HAVING count(*)  >=  2 )",
+        "pred_sql": "SELECT DISTINCT T3.date_order_placed FROM Customers AS T1 INNER JOIN Customer_Payment_Methods AS T2 ON T1.customer_id = T2.customer_id GROUP BY T1.customer_id HAVING COUNT(T2.payment_method_code) >= 2",
+        "pred_error": "no such column: T3.date_order_placed",
+        "mismatch_type": null,
+        "kind": "nested"
+      },
+      {
+        "id": "spider_test::1119",
+        "db_id": "pilot_1",
+        "question": "What is the name of the least popular plane?",
+        "gold_sql": "SELECT plane_name FROM pilotskills GROUP BY plane_name ORDER BY count(*) LIMIT 1",
+        "pred_sql": "SELECT plane_name FROM Hangar ORDER BY COUNT(*) ASC LIMIT 1",
+        "pred_error": "misuse of aggregate: COUNT()",
+        "mismatch_type": null,
+        "kind": "aggregation"
+      },
+      {
+        "id": "spider_test::1160",
+        "db_id": "pilot_1",
+        "question": "Return the names of the different planes, as well as the names of the oldest pilots who flew each.",
+        "gold_sql": "SELECT pilot_name ,  plane_name ,  max(age) FROM pilotskills GROUP BY plane_name",
+        "pred_sql": "SELECT H.plane_name, P.pilot_name\nFROM Hangar H\nJOIN PilotSkills PS ON H.plane_name = PS.plane_name\nJOIN (\n    SELECT pilot_name, MAX(age) AS max_age\n    FROM PilotSkills\n    GROUP BY pilot_name\n) AS OldestPilots ON PS.pilot_name = OldestPilots.pilot_name AND PS.age = OldestPilots.max_age",
+        "pred_error": "no such column: P.pilot_name",
+        "mismatch_type": null,
+        "kind": "aggregation"
+      },
+      {
+        "id": "spider_test::1185",
+        "db_id": "district_spokesman",
+        "question": "Find the names of districts whose government links use a 'gov' domain.",
+        "gold_sql": "SELECT name FROM district WHERE Government_website LIKE \"%gov%\"",
+        "pred_sql": "SELECT d.Name FROM district d\nJOIN spokesman_district sd ON d.District_ID = sd.District_ID\nJOIN spokesman sp ON sd.Spokesman_ID = sp.Spokesman_ID\nWHERE sp.Government_website LIKE '%gov%'",
+        "pred_error": "no such column: sp.Government_website",
+        "mismatch_type": null,
+        "kind": "simple_select"
+      },
+      {
+        "id": "spider_test::1187",
+        "db_id": "district_spokesman",
+        "question": "Find all spokesman's names and speech titles.",
+        "gold_sql": "SELECT name ,  speach_title FROM spokesman",
+        "pred_sql": "SELECT s.Name, sd.Speach_title FROM spokesman s JOIN spokesman_district sd ON s.Spokesman_ID = sd.Spokesman_ID",
+        "pred_error": "no such column: sd.Speach_title",
+        "mismatch_type": null,
+        "kind": "simple_select"
+      },
+      {
+        "id": "spider_test::1195",
+        "db_id": "district_spokesman",
+        "question": "Find the names of the districts which have had both spokesman with rank position 1 and 2.",
+        "gold_sql": "SELECT t3.name FROM spokesman AS t1 JOIN spokesman_district AS t2 ON t1.Spokesman_ID  =  t2.Spokesman_ID JOIN district AS t3 ON t3.district_id  =  t2.district_id WHERE t1.rank_position  =  1 INTERSECT SELECT t3.name FROM spokesman AS t1 JOIN spokesman_district AS t2 ON t1.Spokesman_ID  =  t2.Spokesman_ID JOIN district AS t3 ON t3.district_id  =  t2.district_id WHERE t1.rank_position  =  2",
+        "pred_sql": "SELECT DISTINCT d.Name \nFROM district d \nJOIN spokesman_district sd ON d.District_ID = sd.District_ID \nWHERE sd.Spokesman_ID IN (\n    SELECT sd2.Spokesman_ID \n    FROM spokesman_district sd2 \n    WHERE sd2.Rank_position = 1\n) \nAND sd.Spokesman_ID IN (\n    SELECT sd3.Spokesman_ID \n    FROM spokesman_district sd3 \n    WHERE sd3.Rank_position = 2\n)",
+        "pred_error": "no such column: sd2.Rank_position",
+        "mismatch_type": null,
+        "kind": "set_operation"
+      },
+      {
+        "id": "spider_test::12",
+        "db_id": "soccer_3",
+        "question": "What are the distinct countries of players with earnings higher than 1200000?",
+        "gold_sql": "SELECT DISTINCT Country FROM player WHERE Earnings  >  1200000",
+        "pred_sql": "SELECT DISTINCT T2.Country FROM player AS T1 INNER JOIN club AS T2 ON T1.Club_ID = T2.Club_ID WHERE T1.Earnings > 1200000",
+        "pred_error": "no such column: T2.Country",
+        "mismatch_type": null,
+        "kind": "simple_select"
+      }
+    ],
+    "b1_cot": [
+      {
+        "id": "spider_test::1011",
+        "db_id": "aan_1",
+        "question": "How many citations does Mckeown , Kathleen have ?",
+        "gold_sql": "select count(*) from citation as t1 join author_list as t2 on t1.cited_paper_id  =  t2.paper_id join author as t3 on t2.author_id  =  t3.author_id where t3.name = \"mckeown ,  kathleen\"",
+        "pred_sql": "SELECT COUNT(T3.paper_id) AS citation_count\nFROM Author AS T1\nJOIN Paper AS T2 ON T1.author_id = T2.author_id\nJOIN Citation AS T3 ON T2.paper_id = T3.cited_paper_id\nWHERE T1.name = 'Mckeown , Kathleen'",
+        "pred_error": "no such column: T2.author_id",
+        "mismatch_type": null,
+        "kind": "join"
+      },
+      {
+        "id": "spider_test::1021",
+        "db_id": "aan_1",
+        "question": "Which author had the most papers in the year 2009?",
+        "gold_sql": "SELECT T3.name FROM Paper AS T1 JOIN Author_list AS T2 ON T1.paper_id  =  T2.paper_id JOIN Author AS T3 ON T3.author_id  =  T2.author_id WHERE T1.year  =  2009 GROUP BY T2.author_id ORDER BY count(*) DESC LIMIT 1",
+        "pred_sql": "SELECT a.name, COUNT(*) AS paper_count\nFROM Author_list al\nJOIN Paper p ON al.paper_id = p.paper_id\nWHERE p.year = 2009\nGROUP BY al.author_id\nORDER BY paper_count DESC\nLIMIT 1",
+        "pred_error": "no such column: a.name",
+        "mismatch_type": null,
+        "kind": "join"
+      },
+      {
+        "id": "spider_test::1022",
+        "db_id": "aan_1",
+        "question": "What is the name of the author with the most papers in 2009?",
+        "gold_sql": "SELECT T3.name FROM Paper AS T1 JOIN Author_list AS T2 ON T1.paper_id  =  T2.paper_id JOIN Author AS T3 ON T3.author_id  =  T2.author_id WHERE T1.year  =  2009 GROUP BY T2.author_id ORDER BY count(*) DESC LIMIT 1",
+        "pred_sql": "SELECT T2.name\nFROM Paper AS T1\nJOIN Author_list AS T2 ON T1.paper_id = T2.paper_id\nWHERE T1.year = 2009\nGROUP BY T2.author_id\nORDER BY COUNT(T1.paper_id) DESC\nLIMIT 1",
+        "pred_error": "no such column: T2.name",
+        "mismatch_type": null,
+        "kind": "join"
+      },
+      {
+        "id": "spider_test::1032",
+        "db_id": "aan_1",
+        "question": "Count the number of collaborators that Mckeown , Kathleen has had .",
+        "gold_sql": "select count (distinct t2.author_id) from author_list as t1 join author_list as t2 on t1.paper_id  =  t2.paper_id and t1.author_id != t2.author_id join author as t3 on t1.author_id  =  t3.author_id where t3.name = \"mckeown ,  kathleen\"",
+        "pred_sql": "SELECT COUNT(DISTINCT T3.affiliation_id) FROM Author AS T1 INNER JOIN Author_list AS T2 ON T1.author_id = T2.author_id INNER JOIN Paper AS T3 ON T2.paper_id = T3.paper_id WHERE T1.name = 'Mckeown , Kathleen'",
+        "pred_error": "no such column: T3.affiliation_id",
+        "mismatch_type": null,
+        "kind": "join"
+      },
+      {
+        "id": "spider_test::1033",
+        "db_id": "aan_1",
+        "question": "Who has the most papers co-authored with Mckeown , Kathleen ?",
+        "gold_sql": "select t4.name from author_list as t1 join author_list as t2 on t1.paper_id  =  t2.paper_id and t1.author_id != t2.author_id join author as t3 on t1.author_id  =  t3.author_id join author as t4 on t2.author_id  =  t4.author_id where t3.name = \"mckeown ,  kathleen\" group by t2.author_id order by count(*) desc limit 1",
+        "pred_sql": "SELECT T2.name\nFROM Author AS T1\nJOIN Author_list AS T2 ON T1.author_id = T2.author_id\nWHERE T1.name = 'Mckeown, Kathleen'\nGROUP BY T2.author_id\nORDER BY COUNT(T2.paper_id) DESC\nLIMIT 1",
+        "pred_error": "no such column: T2.name",
+        "mismatch_type": null,
+        "kind": "join"
+      },
+      {
+        "id": "spider_test::1050",
+        "db_id": "aan_1",
+        "question": "What are the names of authors who published in both NAACL and ACL in 2009?",
+        "gold_sql": "SELECT name FROM Author WHERE author_id IN (SELECT T1.author_id FROM Author_list AS T1 JOIN Paper AS T2 ON T1.paper_id  =  T2.paper_id WHERE T2.venue  =  \"ACL\" AND T2.year  =  2009 INTERSECT SELECT T1.author_id FROM Author_list AS T1 JOIN Paper AS T2 ON T1.paper_id  =  T2.paper_id WHERE T2.venue  =  \"NAACL\" AND T2.year  =  2009)",
+        "pred_sql": "SELECT DISTINCT T2.name\nFROM Paper AS T1\nJOIN Author_list AS T2 ON T1.paper_id = T2.paper_id\nJOIN Affiliation AS T3 ON T2.affiliation_id = T3.affiliation_id\nWHERE T1.year = 2009 AND (T1.venue = 'NAACL' OR T1.venue = 'ACL')\nGROUP BY T2.author_id\nHAVING COUNT(T1.paper_id) = 2",
+        "pred_error": "no such column: T2.name",
+        "mismatch_type": null,
+        "kind": "set_operation"
+      },
+      {
+        "id": "spider_test::1051",
+        "db_id": "aan_1",
+        "question": "Find the name of authors who have never published a paper in ACL.",
+        "gold_sql": "SELECT name FROM Author WHERE author_id NOT IN (SELECT T1.author_id FROM Author_list AS T1 JOIN Paper AS T2 ON T1.paper_id  =  T2.paper_id WHERE T2.venue  =  \"ACL\")",
+        "pred_sql": "SELECT DISTINCT T2.name\nFROM Author_list AS T1\nJOIN Paper AS T2 ON T1.paper_id = T2.paper_id\nWHERE T2.venue = 'ACL'\nEXCEPT\nSELECT DISTINCT T2.name\nFROM Author_list AS T1\nJOIN Paper AS T2 ON T1.paper_id = T2.paper_id",
+        "pred_error": "no such column: T2.name",
+        "mismatch_type": null,
+        "kind": "nested"
+      },
+      {
+        "id": "spider_test::1074",
+        "db_id": "conference",
+        "question": "For each institution id , how many staff members does each institution have that was founded after 1800 ? return their names .",
+        "gold_sql": "select t1.institution_name ,  count(*) from institution as t1 join staff as t2 on t1.institution_id  =  t2.institution_id where t1.founded  >  1800 group by t2.institution_id",
+        "pred_sql": "SELECT \n    i.Institution_ID,\n    COUNT(s.staff_ID) AS staff_count,\n    GROUP_CONCAT(s.name SEPARATOR ', ') AS staff_names\nFROM \n    institution i\nJOIN \n    staff s ON i.Institution_ID = s.Institution_ID\nJOIN \n    conference_participation cp ON s.staff_ID = cp.staff_ID\nWHERE \n    i.Founded > 1800\nGROUP BY \n    i.Institution_ID",
+        "pred_error": "near \"SEPARATOR\": syntax error",
+        "mismatch_type": null,
+        "kind": "join"
+      }
+    ]
+  }
+}
