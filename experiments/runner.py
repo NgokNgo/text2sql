@@ -28,7 +28,7 @@ from .dataset import load_examples
 from .extract import extract_sql
 from .model import generate_batch, load_model
 from .prompts import build_messages
-from .schema import SchemaContextBuilder
+from .schema_linking import PromptContextBuilder
 from .stats import describe
 
 logger = logging.getLogger("experiments")
@@ -299,7 +299,7 @@ def run_experiment(cfg: dict, *, force: bool = False) -> dict:
         loaded = load_model(cfg["model"])
         logger.info("Model loaded tren device=%s (dtype theo config=%s)",
                     loaded.device, cfg["model"].get("dtype"))
-        builder = SchemaContextBuilder(tables_map)
+        builder = PromptContextBuilder(tables_map, cfg.get("schema_linking"))
         batch_size = max(1, int(cfg["runtime"].get("batch_size", 1)))
         save_every = max(1, int(cfg["runtime"].get("save_every", 50)))
         log_every = max(1, int(cfg["runtime"].get("log_every", 10)))
@@ -315,7 +315,7 @@ def run_experiment(cfg: dict, *, force: bool = False) -> dict:
 
                 def process_batch(current_batch: list) -> list[dict]:
                     messages = [
-                        build_messages(cfg["prompt"], builder.get(ex.db_id), ex.question)
+                        build_messages(cfg["prompt"], builder.get(ex.db_id, ex.question), ex.question)
                         for ex in current_batch
                     ]
                     t0 = time.perf_counter()

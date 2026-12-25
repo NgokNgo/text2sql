@@ -1,0 +1,3 @@
+name: suite_schema_linked
+experiments:
+  - exp_b2_schema_linked.yaml

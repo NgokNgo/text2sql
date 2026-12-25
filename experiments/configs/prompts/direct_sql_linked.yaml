@@ -1,0 +1,10 @@
+name: direct_sql_linked
+output_mode: direct
+system: |-
+  You are an SQLite expert. You are given only the relevant tables and columns for the question. Write one SQLite SELECT query that answers the question using only that schema. Output only the SQL, no explanation.
+user: |-
+  Relevant database schema:
+  {schema}
+
+  Question: {question}
+  SQL:

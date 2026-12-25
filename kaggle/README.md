@@ -181,3 +181,19 @@ python kaggle/run_baselines.py \
 ```
 
 Helper tự phat hiện số GPU (torch, fallback `nvidia-smi`), stream log con với prefix `[B0]`/`[B1]`, in summary (`completed`, `errors`, `parse_ok%`, `truncated%`, latency mean, output tokens mean), rồi zip output. Nếu gặp OOM, giảm `BATCH_B0`/`BATCH_B1` (vd 2 hoặc 1) trong CONFIG cell.
+
+### Chạy thí nghiệm tiếp theo: B2 schema linking
+
+Config `exp_b2_schema_linked` (chỉ đưa bảng/cột liên quan vào prompt, direct SQL, cùng `spider_test`) chạy trong môi trường đã setup Kaggle:
+
+```bash
+cd /kaggle/working/text2sql
+python -m experiments.cli run --config exp_b2_schema_linked \
+  --dataset spider_test --run-tag t4 \
+  --device cuda:0 --dtype float16 \
+  --output-root /kaggle/working/experiments_outputs \
+  --set runtime.batch_size=4 \
+  --set model.path=/kaggle/input/text2sql-assets/model/qwen2.5-coder-3b-instruct
+```
+
+Output: `/kaggle/working/experiments_outputs/b2_schema_linked/qwen2.5-coder-3b/spider_test/t4/`. Sau khi chạy, tải predictions.jsonl về và chấm bằng `evaluation/evaluate_spider.py` (auto-discovery cũng nhận `t4` mới).

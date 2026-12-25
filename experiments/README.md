@@ -211,11 +211,41 @@ Mỗi dòng `predictions.jsonl`:
 - `id` ổn định theo tên dataset + index gốc trong file JSON, dùng để resume và join với gold.
 - `summary.json` chứa thống kê `prompt_tokens/output_tokens/latency_ms` sau khi chạy để đối chiếu với bước `lengths`.
 
-## 5. Chạy trên Kaggle T4 x2
+## 5. Thí nghiệm schema linking / RAG-lite (`b2_schema_linked`)
+
+Để giảm nhiễu context, prompt chỉ đưa các bảng/cột liên quan thay vì full schema:
+- Config: `experiments/configs/exp_b2_schema_linked.yaml`, prompt `direct_sql_linked`.
+- Code: `experiments/schema_linking.py` (`PromptContextBuilder`).
+- Cách hoạt động:
+  - Tokenize tên bảng/cột (tách snake_case/camelCase, stem số ít/động từ), chấm điểm bảng theo overlap với câu hỏi, chuẩn hoá IDF trên các bảng trong DB.
+  - Chọn tối đa `max_tables` bảng điểm cao nhất.
+  - Thêm bảng bridge theo đường đi FK ngắn nhất giữa các bảng được chọn (`fk_bridge_hops`).
+  - Cột: luôn giữ PK/FK; giữ cột match token; bảng nhỏ (≤ `small_table_columns`) giữ toàn bộ cột; bảng lớn chỉ giữ cột match + key, tối đa `max_columns_per_table`.
+  - Không match được token nào → fallback toàn bộ schema (`fallback_full: true`).
+- Chuẩn bị thí nghiệm:
+  ```powershell
+  python -m experiments.cli lengths --config exp_b2_schema_linked
+  python -m experiments.cli run --config exp_b2_schema_linked
+  # local smoke (2 câu, model local):
+  python -m experiments.cli run --config exp_b2_schema_linked --limit 2 --run-tag local_smoke --set model.path=model/qwen2.5-coder-3b-instruct
+  ```
+- Thống kê giảm context trên `spider_test` (2147 câu): xem `docs/schema_linking_analysis.md` / `.json` và `scripts/analyze_schema_linking.py`:
+  - Bảng trung bình: 4.89 → 3.03 (-38.0%); cột: 20.91 → 12.31 (-41.1%); fallback full: 10 câu (0.47%).
+  - Prompt tokens: mean 336.5 → 235.5, p95 900.7 → 385.0, max 924 → 419 (tokenizer Qwen2.5-Coder-3B-Instruct).
+- Trên Kaggle (T4) có thể chạy trực tiếp sau khi setup code/data/model:
+  ```bash
+  python -m experiments.cli run --config exp_b2_schema_linked \
+    --dataset spider_test --run-tag t4 --device cuda:0 --dtype float16 \
+    --output-root /kaggle/working/experiments_outputs \
+    --set runtime.batch_size=4 --set model.path=/kaggle/input/text2sql-assets/model/qwen2.5-coder-3b-instruct
+  ```
+  (hoặc dùng `exp_b2_schema_linked` trong `run_baselines.py`/cell phù hợp; output nằm ở `experiments/outputs/b2_schema_linked/...`).
+
+## 6. Chạy trên Kaggle T4 x2
 
 Notebook [`kaggle/run_all.ipynb`](../kaggle/run_all.ipynb) và helper [`kaggle/run_baselines.py`](../kaggle/run_baselines.py) chạy B0 + B1 trên `spider_test` với GPU T4 x2 (song song `cuda:0`/`cuda:1`; 1 GPU thì tuần tự), dùng `float16` + batch size cấu hình trong CONFIG cell, tự chạy smoke 5 câu trước rồi full và zip output. Cần chuẩn bị 2 Kaggle dataset `text2sql-assets` (Spider data + 206 SQLite + model Qwen2.5-Coder-3B-Instruct local) và `text2sql-code` (snapshot repo), cùng `requirements-kaggle.txt` (không cài lại `torch` CUDA của Kaggle). Chi tiết cấu trúc dataset, cài đặt notebook, resume và tải output: xem [`kaggle/README.md`](../kaggle/README.md). Stage dataset local bằng `python scripts/prepare_kaggle_datasets.py`.
 
-## 6. Test nhanh (không cần model)
+## 7. Test nhanh (không cần model)
 
 ```powershell
 python -m unittest discover -s experiments/tests -v

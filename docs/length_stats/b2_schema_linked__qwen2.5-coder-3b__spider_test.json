@@ -1,0 +1,93 @@
+{
+  "experiment": "b2_schema_linked",
+  "model": {
+    "name": "qwen2.5-coder-3b",
+    "path": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "max_context_tokens": 32768
+  },
+  "dataset": {
+    "name": "spider_test",
+    "questions_file": "data/test.json",
+    "tables_file": "data/test_tables.json",
+    "limit": null
+  },
+  "prompt": {
+    "name": "direct_sql_linked",
+    "output_mode": "direct"
+  },
+  "generation": {
+    "do_sample": false,
+    "temperature": null,
+    "top_p": null,
+    "max_new_tokens": 192,
+    "num_return_sequences": 1,
+    "seed": 42
+  },
+  "examples": 2147,
+  "input_tokens": {
+    "dist": {
+      "count": 2147,
+      "mean": 235.48,
+      "median": 220.0,
+      "std": 82.38,
+      "p90": 361.4,
+      "p95": 385.0,
+      "p99": 405.0,
+      "min": 102,
+      "max": 419
+    },
+    "num_exceeding_context": 0,
+    "headroom_at_max_new_tokens": 32157,
+    "largest_prompts": [
+      {
+        "id": "spider_test::224",
+        "db_id": "online_exams",
+        "tokens": 419
+      },
+      {
+        "id": "spider_test::223",
+        "db_id": "online_exams",
+        "tokens": 417
+      },
+      {
+        "id": "spider_test::220",
+        "db_id": "online_exams",
+        "tokens": 416
+      },
+      {
+        "id": "spider_test::2051",
+        "db_id": "cre_Doc_Workflow",
+        "tokens": 415
+      },
+      {
+        "id": "spider_test::2052",
+        "db_id": "cre_Doc_Workflow",
+        "tokens": 414
+      }
+    ]
+  },
+  "gold_sql_tokens": {
+    "count": 2147,
+    "mean": 31.62,
+    "median": 22.0,
+    "std": 23.94,
+    "p90": 62.0,
+    "p95": 77.0,
+    "p99": 121.0,
+    "min": 4,
+    "max": 146
+  },
+  "recommendations": {
+    "direct_max_new_tokens": {
+      "rule": "recommended = round_up_32(max(128, max * 1.25)); from_p99 la phuong an tiet kiem hon nhung co the cat duoi 1% dong dai",
+      "from_p99": 160,
+      "from_max": 192,
+      "recommended": 192
+    },
+    "cot_max_new_tokens": {
+      "recommended": null,
+      "note": "chua co pilot reasoning; chay lai voi --pilot N de do do dai reasoning thuc te."
+    }
+  },
+  "pilot": null
+}

@@ -4,7 +4,7 @@
     "num_examples": 2147,
     "gold_executable": 2147,
     "db_root": "D:\\text2sql\\database\\spider",
-    "evaluated_at_utc": "2026-12-25T08:49:08+00:00",
+    "evaluated_at_utc": "2026-12-25T09:15:55+00:00",
     "query_timeout_seconds": 10.0,
     "definitions": {
       "em": "normalized SQL string exact match: lowercase, collapse whitespace, strip trailing semicolons",

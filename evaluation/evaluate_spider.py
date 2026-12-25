@@ -652,7 +652,7 @@ def render_markdown(result: dict) -> str:
     lines.append("## Ghi chú")
     lines.append("")
     lines.append("- Kết quả chi tiết từng câu nằm cạnh `predictions.jsonl` của mỗi experiment: "
-                 "`evaluation_details.jsonl`.")
+                 "`evaluation_details_<experiment>.jsonl`.")
     lines.append("- Metric JSON đầy đủ (kể cả per-DB) ở `evaluation/spider_test_metrics.json`.")
     lines.append("- Đây là zero-shot base model (không adapter, không fine-tune) trên Spider 1.0 test.")
     lines.append("")
@@ -766,7 +766,8 @@ def main(argv: list[str] | None = None) -> int:
         results[name] = summary
         details_all[name] = details
         if not args.no_details:
-            detail_path = pred_map[name].parent / "evaluation_details.jsonl"
+            detail_slug = re.sub(r"[^A-Za-z0-9._-]+", "_", name)
+            detail_path = pred_map[name].parent / f"evaluation_details_{detail_slug}.jsonl"
             with detail_path.open("w", encoding="utf-8") as handle:
                 for detail in details:
                     handle.write(json.dumps(detail, ensure_ascii=False) + "\n")

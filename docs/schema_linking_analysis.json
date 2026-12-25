@@ -1,0 +1,282 @@
+{
+  "experiment": "b2_schema_linked",
+  "dataset": "spider_test",
+  "examples": 2147,
+  "fallback_count": 10,
+  "fallback_percent": 0.47,
+  "tables_per_question": {
+    "selected_mean": 3.03,
+    "full_mean": 4.89,
+    "reduction_percent": 38.03
+  },
+  "columns_per_question": {
+    "selected_mean": 12.31,
+    "full_mean": 20.91,
+    "reduction_percent": 41.11
+  },
+  "selected_table_distribution": {
+    "1": 276,
+    "2": 638,
+    "3": 475,
+    "4": 263,
+    "5": 495
+  },
+  "examples_sample": [
+    {
+      "id": "spider_test::0",
+      "db_id": "soccer_3",
+      "question": "How many clubs are there?",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::1",
+      "db_id": "soccer_3",
+      "question": "Count the number of clubs.",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::2",
+      "db_id": "soccer_3",
+      "question": "List the name of clubs in ascending alphabetical order.",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::3",
+      "db_id": "soccer_3",
+      "question": "What are the names of clubs, ordered alphabetically?",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::4",
+      "db_id": "soccer_3",
+      "question": "What are the managers and captains of clubs?",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::5",
+      "db_id": "soccer_3",
+      "question": "Return the managers and captains of all clubs.",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::6",
+      "db_id": "soccer_3",
+      "question": "List the name of clubs whose manufacturer is not \"Nike\"",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::7",
+      "db_id": "soccer_3",
+      "question": "What are the names of clubs who do not have the manufacturer Nike?",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::8",
+      "db_id": "soccer_3",
+      "question": "What are the names of players in ascending order of wins count?",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::9",
+      "db_id": "soccer_3",
+      "question": "Return the names of players in order of count of wins, ascending.",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::10",
+      "db_id": "soccer_3",
+      "question": "What is the name of the player with the highest earnings?",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::11",
+      "db_id": "soccer_3",
+      "question": "Return the name of the player who earns the most money.",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::12",
+      "db_id": "soccer_3",
+      "question": "What are the distinct countries of players with earnings higher than 1200000?",
+      "selected_tables": [
+        "player"
+      ],
+      "selected_column_count": 7,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::13",
+      "db_id": "soccer_3",
+      "question": "From which countries are players who make more than 1200000 from?",
+      "selected_tables": [
+        "player"
+      ],
+      "selected_column_count": 7,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::14",
+      "db_id": "soccer_3",
+      "question": "What is the country of the player with the highest earnings among players that have more than 2 win counts?",
+      "selected_tables": [
+        "player"
+      ],
+      "selected_column_count": 7,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::15",
+      "db_id": "soccer_3",
+      "question": "Of players who have more than 2 wins, what is the country of the player who makes the most?",
+      "selected_tables": [
+        "player"
+      ],
+      "selected_column_count": 7,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::16",
+      "db_id": "soccer_3",
+      "question": "Show names of players and names of clubs they are in.",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::17",
+      "db_id": "soccer_3",
+      "question": "What are the names of players and the corresponding clubs that they are in?",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::18",
+      "db_id": "soccer_3",
+      "question": "Show names of clubs that have players with more than 2 win counts.",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    },
+    {
+      "id": "spider_test::19",
+      "db_id": "soccer_3",
+      "question": "What are the names of clubs that have players who have won more than twice?",
+      "selected_tables": [
+        "club",
+        "player"
+      ],
+      "selected_column_count": 13,
+      "total_tables": 2,
+      "total_columns": 13,
+      "fallback_used": false
+    }
+  ]
+}

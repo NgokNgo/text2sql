@@ -116,6 +116,9 @@ def _validate(cfg: dict) -> None:
             raise ConfigError(f"dataset.{key} khong duoc de trong.")
     if not cfg["prompt"].get("user"):
         raise ConfigError("prompt.user khong duoc de trong.")
+    linking = cfg.get("schema_linking")
+    if linking is not None and not isinstance(linking, dict):
+        raise ConfigError("schema_linking phai la mapping.")
     gen = cfg["generation"]
     if int(gen.get("max_new_tokens", 0)) <= 0:
         raise ConfigError("generation.max_new_tokens phai > 0.")
@@ -166,6 +169,7 @@ def resolve_experiment(
         "prompt": prompt_cfg,
         "generation": copy.deepcopy(exp.get("generation") or {}),
         "runtime": copy.deepcopy(exp.get("runtime") or {}),
+        "schema_linking": copy.deepcopy(exp.get("schema_linking") or {}),
     }
     cfg["generation"].setdefault("do_sample", False)
     cfg["generation"].setdefault("max_new_tokens", 256)
@@ -198,6 +202,7 @@ def config_signature(cfg: dict) -> dict:
         "dataset": dataset,
         "prompt": copy.deepcopy(cfg["prompt"]),
         "generation": generation,
+        "schema_linking": copy.deepcopy(cfg.get("schema_linking") or {}),
     }
 
 

@@ -22,7 +22,7 @@ from .model import (
     render_prompt,
 )
 from .prompts import build_messages
-from .schema import SchemaContextBuilder
+from .schema_linking import PromptContextBuilder
 
 logger = logging.getLogger("experiments")
 
@@ -147,7 +147,7 @@ def _write_markdown(report: dict, path: Path) -> None:
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-def _run_pilot(cfg: dict, examples: list, builder: SchemaContextBuilder,
+def _run_pilot(cfg: dict, examples: list, builder: PromptContextBuilder,
                tokenizer, pilot_n: int, pilot_max_new_tokens: int,
                pilot_seed: int, out_dir: Path) -> dict:
     logger.info("Pilot reasoning: tai model va chay %d mau (max_new_tokens=%d)...", pilot_n, pilot_max_new_tokens)
@@ -173,7 +173,7 @@ def _run_pilot(cfg: dict, examples: list, builder: SchemaContextBuilder,
             "gold_sql": ex.gold_sql,
         }
         try:
-            messages = build_messages(cfg["prompt"], builder.get(ex.db_id), ex.question)
+            messages = build_messages(cfg["prompt"], builder.get(ex.db_id, ex.question), ex.question)
             result = generate_batch(
                 loaded,
                 [messages],
@@ -227,7 +227,7 @@ def run_length_analysis(
 ) -> dict:
     dataset_cfg = cfg["dataset"]
     examples, tables_map, _db_root = load_examples(dataset_cfg)
-    builder = SchemaContextBuilder(tables_map)
+    builder = PromptContextBuilder(tables_map, cfg.get("schema_linking"))
     tokenizer = load_tokenizer(cfg["model"])
 
     prompt_tokens: list[int] = []
@@ -236,7 +236,7 @@ def run_length_analysis(
 
     logger.info("Dang tinh token cho %d cau hoi...", len(examples))
     for count, ex in enumerate(examples, start=1):
-        schema_text = builder.get(ex.db_id)
+        schema_text = builder.get(ex.db_id, ex.question)
         messages = build_messages(cfg["prompt"], schema_text, ex.question)
         rendered = render_prompt(tokenizer, messages)
         p_tokens = count_text_tokens(tokenizer, rendered, add_special_tokens=False)

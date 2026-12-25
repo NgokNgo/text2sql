@@ -2,7 +2,7 @@
 
 - **Dataset:** `spider_test` – 2,147 câu (gold executable: 2147/2147)
 - **Experiments:** `b0_direct` (qwen2.5-coder-3b, prompt `direct_sql`), `b1_cot` (qwen2.5-coder-3b, prompt `cot_sql`)
-- **Evaluated at (UTC):** 2026-12-25T08:49:08+00:00
+- **Evaluated at (UTC):** 2026-12-25T09:15:55+00:00
 
 ## Định nghĩa metric
 
@@ -253,6 +253,6 @@ JOIN
 
 ## Ghi chú
 
-- Kết quả chi tiết từng câu nằm cạnh `predictions.jsonl` của mỗi experiment: `evaluation_details.jsonl`.
+- Kết quả chi tiết từng câu nằm cạnh `predictions.jsonl` của mỗi experiment: `evaluation_details_<experiment>.jsonl`.
 - Metric JSON đầy đủ (kể cả per-DB) ở `evaluation/spider_test_metrics.json`.
 - Đây là zero-shot base model (không adapter, không fine-tune) trên Spider 1.0 test.
