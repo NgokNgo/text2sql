@@ -1,15 +1,10 @@
-name: b2_schema_linked
+name: b2_gold_oracle
 model: qwen2.5-coder-3b
 dataset: spider_test
 prompt: direct_sql_linked
 schema_linking:
   enabled: true
-  max_tables: 5
-  max_columns_per_table: 12
-  small_table_columns: 8
-  include_all_small_table_columns: true
-  fk_expand: true
-  fk_bridge_hops: 3
+  mode: gold_oracle
   fallback_full: true
 generation:
   do_sample: false

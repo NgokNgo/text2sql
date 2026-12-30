@@ -1,0 +1,3 @@
+name: suite_b2_gold_oracle
+experiments:
+  - exp_b2_gold_oracle.yaml
