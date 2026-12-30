@@ -82,7 +82,7 @@ text2sql-code/
 ├── requirements.txt
 ├── requirements-kaggle.txt
 ├── README.md
-└── .gitignore, .env.example (nếu có)
+└── .gitignore
 ```
 
 Không đưa vào `text2sql-code`: `.git`, `.venv`, `venv`, `data`, `database`, `model`, `dist`, `experiments/outputs`, `artifacts`, `__pycache__`, `*.pyc`, `.pytest_cache`, `.env`, file notebook output lớn.
@@ -182,13 +182,23 @@ python kaggle/run_baselines.py \
 
 Helper tự phat hiện số GPU (torch, fallback `nvidia-smi`), stream log con với prefix `[B0]`/`[B1]`, in summary (`completed`, `errors`, `parse_ok%`, `truncated%`, latency mean, output tokens mean), rồi zip output. Nếu gặp OOM, giảm `BATCH_B0`/`BATCH_B1` (vd 2 hoặc 1) trong CONFIG cell.
 
-### Chạy thí nghiệm tiếp theo: B2 schema linking
+### Chạy thí nghiệm tiếp theo: B2 oracle và B3 schema linking
 
-Config `exp_b2_schema_linked` (chỉ đưa bảng/cột liên quan vào prompt, direct SQL, cùng `spider_test`) chạy trong môi trường đã setup Kaggle:
+Sau khi setup Kaggle giống notebook cũ:
 
 ```bash
 cd /kaggle/working/text2sql
-python -m experiments.cli run --config exp_b2_schema_linked \
+
+# B2 – gold oracle ceiling (chỉ bảng/cột từ gold SQL, dùng để đo trần)
+python -m experiments.cli run --config exp_b2_gold_oracle \
+  --dataset spider_test --run-tag t4 \
+  --device cuda:0 --dtype float16 \
+  --output-root /kaggle/working/experiments_outputs \
+  --set runtime.batch_size=4 \
+  --set model.path=/kaggle/input/text2sql-assets/model/qwen2.5-coder-3b-instruct
+
+# B3 – lexical schema linking / RAG-lite
+python -m experiments.cli run --config exp_b3_schema_linked \
   --dataset spider_test --run-tag t4 \
   --device cuda:0 --dtype float16 \
   --output-root /kaggle/working/experiments_outputs \
@@ -196,4 +206,14 @@ python -m experiments.cli run --config exp_b2_schema_linked \
   --set model.path=/kaggle/input/text2sql-assets/model/qwen2.5-coder-3b-instruct
 ```
 
-Output: `/kaggle/working/experiments_outputs/b2_schema_linked/qwen2.5-coder-3b/spider_test/t4/`. Sau khi chạy, tải predictions.jsonl về và chấm bằng `evaluation/evaluate_spider.py` (auto-discovery cũng nhận `t4` mới).
+Output:
+- `/kaggle/working/experiments_outputs/b2_gold_oracle/qwen2.5-coder-3b/spider_test/t4/`
+- `/kaggle/working/experiments_outputs/b3_schema_linked/qwen2.5-coder-3b/spider_test/t4/`
+
+Sau khi chạy tải `predictions.jsonl` về chấm bằng `evaluation/evaluate_spider.py` (auto-discovery nhận các thư mục tag `t4`).
+
+### Chạy 1 lượt các oracle + linking: notebook `run_oracles.ipynb`
+
+Notebook [`run_oracles.ipynb`](run_oracles.ipynb) chạy **suite `suite_oracles`** (B2 gold schema + B4 gold schema+value + B5 gold value full + B3 lexical linking) trong 1 lần trên `spider_test`, qua `python -m experiments.cli run-suite`. Cách setup Kaggle giống hệt `run_all.ipynb` (gắn `text2sql-assets` + `text2sql-code`, Accelerator T4 x2, Internet On), chỉ khác CONFIG cell có thêm `SUITE = "suite_oracles"`.
+
+Các experiment oracle mới (B4/B5) dùng `value_linking.mode: gold` — cần `sqlglot` (đã có trong `requirements-kaggle.txt`) để trích literal value từ gold SQL (`experiments/schema_linking.py: extract_gold_values`).

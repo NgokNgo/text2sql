@@ -1,0 +1,20 @@
+name: b5_gold_values_full
+model: qwen2.5-coder-3b
+dataset: spider_test
+prompt: direct_sql
+value_linking:
+  enabled: true
+  mode: gold
+generation:
+  do_sample: false
+  temperature: null
+  top_p: null
+  max_new_tokens: 192
+  num_return_sequences: 1
+  seed: 42
+runtime:
+  output_root: experiments/outputs
+  batch_size: 1
+  save_every: 50
+  log_every: 10
+  resume: true

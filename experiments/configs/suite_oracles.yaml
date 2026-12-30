@@ -1,0 +1,6 @@
+name: suite_oracles
+experiments:
+  - exp_b2_gold_oracle.yaml
+  - exp_b4_gold_values.yaml
+  - exp_b5_gold_values_full.yaml
+  - exp_b3_schema_linked.yaml

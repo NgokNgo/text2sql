@@ -119,6 +119,9 @@ def _validate(cfg: dict) -> None:
     linking = cfg.get("schema_linking")
     if linking is not None and not isinstance(linking, dict):
         raise ConfigError("schema_linking phai la mapping.")
+    value_linking = cfg.get("value_linking")
+    if value_linking is not None and not isinstance(value_linking, dict):
+        raise ConfigError("value_linking phai la mapping.")
     gen = cfg["generation"]
     if int(gen.get("max_new_tokens", 0)) <= 0:
         raise ConfigError("generation.max_new_tokens phai > 0.")
@@ -170,6 +173,7 @@ def resolve_experiment(
         "generation": copy.deepcopy(exp.get("generation") or {}),
         "runtime": copy.deepcopy(exp.get("runtime") or {}),
         "schema_linking": copy.deepcopy(exp.get("schema_linking") or {}),
+        "value_linking": copy.deepcopy(exp.get("value_linking") or {}),
     }
     cfg["generation"].setdefault("do_sample", False)
     cfg["generation"].setdefault("max_new_tokens", 256)
@@ -203,6 +207,7 @@ def config_signature(cfg: dict) -> dict:
         "prompt": copy.deepcopy(cfg["prompt"]),
         "generation": generation,
         "schema_linking": copy.deepcopy(cfg.get("schema_linking") or {}),
+        "value_linking": copy.deepcopy(cfg.get("value_linking") or {}),
     }
 
 

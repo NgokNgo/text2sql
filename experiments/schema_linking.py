@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import math
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from typing import Any
 
 from .schema import build_schema_context
@@ -191,7 +191,6 @@ def _render_linked_schema(
         lines.append(f"Table: {tables[table_id]}")
         col_indices = selected_columns.get(table_id, [])
         if not col_indices:
-            lines.append("  (no columns)")
             continue
         for col_idx in col_indices:
             col_name = str(columns[col_idx][1])
@@ -216,11 +215,202 @@ def _render_linked_schema(
     return "\n".join(lines)
 
 
-def link_schema(db_id: str, schema: dict, question: str, config: dict | None = None) -> dict:
+def _column_indices_by_name(schema: dict) -> dict[str, dict[str, int]]:
+    tables, columns, _types, _pks, _fks = _schema_tables(schema)
+    result: dict[str, dict[str, int]] = {}
+    for tid, table in enumerate(tables):
+        if table.lower().startswith("sqlite_"):
+            continue
+        mapping: dict[str, int] = {}
+        for idx, col in enumerate(columns):
+            if int(col[0]) == tid:
+                mapping[str(col[1]).lower()] = idx
+        result[table] = mapping
+    return result
+
+
+def extract_gold_schema(db_id: str, schema: dict, gold_sql: str) -> dict:
+    """Extract tables and columns referenced by a gold SQL query (oracle).
+
+    Uses sqlglot to parse/qualify the query against schema metadata; handles
+    aliases, subqueries, CTEs and SELECT * expansion.
+    """
+    try:
+        import sqlglot
+        from sqlglot import exp
+        from sqlglot.optimizer.qualify import qualify
+        from sqlglot.optimizer.scope import traverse_scope
+    except ImportError as exc:  # pragma: no cover
+        raise RuntimeError("extract_gold_schema can sqlglot (pip install sqlglot).") from exc
+
+    tables, columns, types, _pks, _fks = _schema_tables(schema)
+    orig_tables = tables
+    candidate_ids = [i for i, name in enumerate(orig_tables) if not name.lower().startswith("sqlite_")]
+    lower_to_table = {orig_tables[i].lower(): orig_tables[i] for i in candidate_ids}
+    schema_types: dict[str, dict[str, str]] = {}
+    col_lower: dict[str, dict[str, str]] = {}
+    col_order: dict[str, list[str]] = {}
+    for tid in candidate_ids:
+        table = orig_tables[tid]
+        cols = _table_columns(columns, tid)
+        schema_types[table] = {
+            str(columns[c][1]): (str(types[c]) if c < len(types) else "text") for c in cols
+        }
+        col_lower[table] = {str(columns[c][1]).lower(): str(columns[c][1]) for c in cols}
+        col_order[table] = [str(columns[c][1]) for c in cols]
+
+    if not gold_sql or not gold_sql.strip():
+        return {"tables": [], "columns": {}, "query": gold_sql or ""}
+
+    expression = sqlglot.parse_one(gold_sql, read="sqlite")
+    gold_tables: set[str] = set()
+    for scope in traverse_scope(expression):
+        for table in scope.tables:
+            actual = lower_to_table.get(table.name.lower())
+            if actual:
+                gold_tables.add(actual)
+
+    qualified = qualify(
+        expression.copy(),
+        schema=schema_types,
+        dialect="sqlite",
+        validate_qualify_columns=False,
+        quote_identifiers=False,
+        expand_stars=True,
+    )
+    gold_columns: dict[str, set[str]] = defaultdict(set)
+    for scope in traverse_scope(qualified):
+        source_tables: list[tuple[str, str]] = []
+        for alias, source in scope.sources.items():
+            if isinstance(source, exp.Table):
+                actual = lower_to_table.get(source.name.lower())
+                if actual:
+                    source_tables.append((str(alias).lower(), actual))
+        alias_map = dict(source_tables)
+        for column in scope.columns:
+            if column.name == "*":
+                continue
+            alias = column.table.lower() if column.table else ""
+            table_name = alias_map.get(alias)
+            if table_name is None:
+                if column.table:
+                    # Reference to a derived table/CTE alias; base columns are
+                    # collected in the inner scope.
+                    continue
+                if getattr(column.this, "quoted", False):
+                    # SQLite double-quoted string literal in gold SQL (e.g. "Nike").
+                    continue
+                candidates = {
+                    tn for _al, tn in source_tables
+                    if column.name.lower() in col_lower.get(tn, {})
+                }
+                if len(candidates) == 1:
+                    table_name = next(iter(candidates))
+            if table_name is None:
+                continue
+            actual_col = col_lower.get(table_name, {}).get(column.name.lower())
+            if actual_col:
+                gold_columns[table_name].add(actual_col)
+                gold_tables.add(table_name)
+
+    ordered_tables = [orig_tables[tid] for tid in candidate_ids if orig_tables[tid] in gold_tables]
+    ordered_columns = {
+        table: [col for col in col_order.get(table, []) if col in gold_columns.get(table, set())]
+        for table in ordered_tables
+    }
+    return {"tables": ordered_tables, "columns": ordered_columns, "query": gold_sql}
+
+
+def link_schema_gold(db_id: str, schema: dict, gold_sql: str, config: dict | None = None) -> dict:
+    """Build oracle schema context from tables/columns referenced in gold SQL."""
+    cfg = dict(DEFAULT_CONFIG)
+    if config:
+        cfg.update({k: v for k, v in config.items() if v is not None})
+    tables, columns, types, pks, _fks = _schema_tables(schema)
+    orig_tables = tables
+    candidate_ids = [i for i, name in enumerate(orig_tables) if not name.lower().startswith("sqlite_")]
+    total_tables = len(candidate_ids)
+    total_columns = sum(len(_table_columns(columns, tid)) for tid in candidate_ids)
+    extracted = extract_gold_schema(db_id, schema, gold_sql)
+    gold_tables = extracted["tables"]
+    if not gold_tables:
+        if cfg.get("fallback_full", True):
+            return {
+                "text": build_schema_context(db_id, schema),
+                "fallback_used": True,
+                "oracle": True,
+                "selected_tables": [orig_tables[tid] for tid in candidate_ids],
+                "selected_columns": {
+                    orig_tables[tid]: [str(columns[c][1]) for c in _table_columns(columns, tid)]
+                    for tid in candidate_ids
+                },
+                "total_tables": total_tables,
+                "total_columns": total_columns,
+                "selected_table_count": total_tables,
+                "selected_column_count": total_columns,
+                "table_scores": {},
+                "table_ranking": [],
+                "gold_tables": [],
+                "gold_columns": {},
+            }
+        raise ValueError(f"Khong trich duoc gold tables cho db_id={db_id}")
+
+    table_to_id = {orig_tables[tid]: tid for tid in candidate_ids}
+    col_indices = _column_indices_by_name(schema)
+    selected_table_ids: list[int] = []
+    selected_columns: dict[int, list[int]] = {}
+    for table in gold_tables:
+        tid = table_to_id.get(table)
+        if tid is None:
+            continue
+        selected_table_ids.append(tid)
+        col_ids = []
+        for col in extracted["columns"].get(table, []):
+            idx = col_indices.get(table, {}).get(col.lower())
+            if idx is not None:
+                col_ids.append(idx)
+        selected_columns[tid] = [idx for idx in _table_columns(columns, tid) if idx in set(col_ids)]
+    selected_table_ids.sort(key=lambda tid: tid)
+    _adj, _fk_cols, _ref_cols, valid_fks = _fk_links(columns, orig_tables, _fks)
+    text = _render_linked_schema(
+        db_id, orig_tables, columns, types, pks, valid_fks,
+        selected_table_ids, selected_columns,
+    )
+    selected_table_names = [orig_tables[tid] for tid in selected_table_ids]
+    selected_col_names = {
+        orig_tables[tid]: [str(columns[c][1]) for c in selected_columns.get(tid, [])]
+        for tid in selected_table_ids
+    }
+    return {
+        "text": text,
+        "fallback_used": False,
+        "oracle": True,
+        "selected_tables": selected_table_names,
+        "selected_columns": selected_col_names,
+        "total_tables": total_tables,
+        "total_columns": total_columns,
+        "selected_table_count": len(selected_table_ids),
+        "selected_column_count": sum(len(v) for v in selected_columns.values()),
+        "table_scores": {},
+        "table_ranking": [],
+        "gold_tables": gold_tables,
+        "gold_columns": extracted["columns"],
+    }
+
+
+def link_schema(
+    db_id: str,
+    schema: dict,
+    question: str,
+    config: dict | None = None,
+    *,
+    include_ranking: bool = False,
+) -> dict:
     """Select relevant tables/columns and build linked schema context.
 
     Returns dict with: text, fallback_used, selected_tables, selected_columns,
-    total_tables, total_columns, selected_column_count.
+    total_tables, total_columns, selected_column_count. When include_ranking is
+    True, also returns full `table_ranking` with per-column scores/reasons.
     """
     cfg = dict(DEFAULT_CONFIG)
     if config:
@@ -294,6 +484,7 @@ def link_schema(db_id: str, schema: dict, question: str, config: dict | None = N
                 "selected_table_count": total_tables,
                 "selected_column_count": total_columns,
                 "table_scores": {},
+                "table_ranking": [],
             }
         raise ValueError(f"Khong co bang nao khop cau hoi cho db_id={db_id}")
 
@@ -383,6 +574,53 @@ def link_schema(db_id: str, schema: dict, question: str, config: dict | None = N
         orig_tables[tid]: [str(columns[c][1]) for c in selected_columns.get(tid, [])]
         for tid in selected_ids
     }
+    table_ranking: list[dict] = []
+    if include_ranking:
+        selected_set = set(selected_ids)
+        ranked_all = sorted(
+            candidate_ids,
+            key=lambda tid: (-table_scores.get(tid, 0.0), tid),
+        )
+        for rank, tid in enumerate(ranked_all, start=1):
+            name_tokens = table_name_tokens[tid]
+            table_matched = sorted(set(name_tokens) & q_stems)
+            chosen = set(selected_columns.get(tid, []))
+            columns_info = []
+            for cidx in table_cols[tid]:
+                tokens = column_tokens[tid].get(cidx, [])
+                matched = sorted(set(tokens) & q_stems)
+                score = sum(idf.get(token, 1.0) for token in set(tokens) if token in q_stems)
+                if cidx in chosen:
+                    if cidx in pks:
+                        reason = "PK"
+                    elif cidx in fk_cols.get(tid, ()):
+                        reason = "FK"
+                    elif cidx in ref_cols.get(tid, ()):
+                        reason = "referenced-key"
+                    elif include_all_small and len(table_cols[tid]) <= small_threshold:
+                        reason = "small-table-all-columns"
+                    else:
+                        reason = "lexical-match"
+                else:
+                    reason = "not-selected"
+                columns_info.append({
+                    "column": str(columns[cidx][1]),
+                    "score": round(score, 3),
+                    "matched_tokens": matched,
+                    "selected": cidx in chosen,
+                    "reason": reason,
+                })
+            table_ranking.append({
+                "rank": rank,
+                "table": orig_tables[tid],
+                "score": round(table_scores.get(tid, 0.0), 3),
+                "matched_tokens": table_matched,
+                "selected": tid in selected_set,
+                "total_columns": len(table_cols[tid]),
+                "selected_column_count": len(selected_columns.get(tid, [])),
+                "columns": columns_info,
+            })
+
     return {
         "text": text,
         "fallback_used": False,
@@ -393,16 +631,92 @@ def link_schema(db_id: str, schema: dict, question: str, config: dict | None = N
         "selected_table_count": len(selected_ids),
         "selected_column_count": sum(len(v) for v in selected_columns.values()),
         "table_scores": {str(orig_tables[tid]): round(score, 3) for tid, score in ranked[:10]},
+        "table_ranking": table_ranking,
     }
+
+
+def extract_gold_values(gold_sql: str) -> list[str]:
+    """Extract literal values (strings/numbers) referenced by a gold SQL query.
+
+    Powers the "gold value" oracle ceiling: schema linking only selects
+    tables/columns, but the *cell values* a question refers to (e.g. "France",
+    "1990", "rock") live in the data and are invisible to it. Listing them tells
+    the model exactly which values the answer depends on. Requires sqlglot.
+    """
+    try:
+        import sqlglot
+        from sqlglot import exp
+    except ImportError as exc:  # pragma: no cover
+        raise RuntimeError("extract_gold_values can sqlglot (pip install sqlglot).") from exc
+
+    if not gold_sql or not gold_sql.strip():
+        return []
+    try:
+        expression = sqlglot.parse_one(gold_sql, read="sqlite")
+    except Exception:
+        return []
+
+    # LIMIT/OFFSET are structural (row counts), not cell values -> exclude them
+    # so a "LIMIT 1" hint does not leak an irrelevant number to the model.
+    excluded: set[int] = set()
+    for select in expression.find_all(exp.Select):
+        for key in ("limit", "offset"):
+            node = select.args.get(key)
+            if node is not None:
+                for literal in node.find_all(exp.Literal):
+                    excluded.add(id(literal))
+
+    values: list[str] = []
+    seen: set[str] = set()
+    for node in expression.find_all(exp.Literal):
+        if id(node) in excluded:
+            continue
+        try:
+            text = str(node.this)
+        except Exception:
+            continue
+        if not text or text in seen:
+            continue
+        seen.add(text)
+        values.append(text)
+    return values
+
+
+def _format_gold_values(values: list[str]) -> str:
+    """Render extracted values as a compact 'Relevant values' block."""
+    if not values:
+        return ""
+    lines = ["Relevant values:"]
+    for value in values:
+        # numbers/bools stay bare; anything else is quoted as a string literal.
+        if re.fullmatch(r"-?\d+(\.\d+)?", value):
+            lines.append(f"  - {value}")
+        else:
+            lines.append(f"  - {value!r}")
+    return "\n" + "\n".join(lines)
 
 
 class PromptContextBuilder:
     """Drop-in replacement for SchemaContextBuilder with optional linking."""
 
-    def __init__(self, tables_map: dict[str, dict], linking_cfg: dict | None = None):
+    def __init__(
+        self,
+        tables_map: dict[str, dict],
+        linking_cfg: dict | None = None,
+        value_cfg: dict | None = None,
+    ):
         self.tables_map = tables_map
         self.linking_cfg = dict(linking_cfg or {})
         self.enabled = bool(self.linking_cfg.get("enabled", False))
+        self.mode = str(self.linking_cfg.get("mode", "lexical")).strip().lower()
+        if self.enabled and self.mode not in ("lexical", "gold_oracle"):
+            raise ValueError(
+                f"schema_linking.mode khong hop le: {self.mode!r} "
+                "(chi ho tro 'lexical' hoac 'gold_oracle')."
+            )
+        self.value_cfg = dict(value_cfg or {})
+        self.value_enabled = bool(self.value_cfg.get("enabled", False))
+        self.value_mode = str(self.value_cfg.get("mode", "none")).strip().lower()
         self._full_cache: dict[str, str] = {}
         self._linked_cache: dict[tuple[str, str], dict] = {}
 
@@ -413,17 +727,41 @@ class PromptContextBuilder:
             self._full_cache[db_id] = build_schema_context(db_id, self.tables_map[db_id])
         return self._full_cache[db_id]
 
-    def link(self, db_id: str, question: str) -> dict:
+    def link(self, db_id: str, question: str, gold_sql: str | None = None) -> dict:
+        if db_id not in self.tables_map:
+            raise KeyError(f"Khong co schema metadata cho db_id '{db_id}'.")
+        if self.mode == "gold_oracle":
+            key = (db_id, gold_sql or "")
+            if key not in self._linked_cache:
+                self._linked_cache[key] = link_schema_gold(
+                    db_id, self.tables_map[db_id], gold_sql or "", self.linking_cfg
+                )
+            return self._linked_cache[key]
         key = (db_id, question)
         if key not in self._linked_cache:
-            if db_id not in self.tables_map:
-                raise KeyError(f"Khong co schema metadata cho db_id '{db_id}'.")
             self._linked_cache[key] = link_schema(
                 db_id, self.tables_map[db_id], question, self.linking_cfg
             )
         return self._linked_cache[key]
 
-    def get(self, db_id: str, question: str | None = None) -> str:
-        if self.enabled and question:
-            return self.link(db_id, question)["text"]
-        return self._full(db_id)
+    def get(self, db_id: str, question: str | None = None, gold_sql: str | None = None) -> str:
+        if self.enabled:
+            if self.mode == "gold_oracle":
+                text = (
+                    self._full(db_id)
+                    if not gold_sql
+                    else self.link(db_id, question or "", gold_sql=gold_sql)["text"]
+                )
+            elif question:
+                text = self.link(db_id, question)["text"]
+            else:
+                text = self._full(db_id)
+        else:
+            text = self._full(db_id)
+
+        # Optional "gold value" hint: append literal values referenced by gold SQL.
+        if self.value_enabled and self.value_mode == "gold" and gold_sql:
+            values = extract_gold_values(gold_sql)
+            if values:
+                text = text + _format_gold_values(values)
+        return text

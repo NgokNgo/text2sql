@@ -299,7 +299,9 @@ def run_experiment(cfg: dict, *, force: bool = False) -> dict:
         loaded = load_model(cfg["model"])
         logger.info("Model loaded tren device=%s (dtype theo config=%s)",
                     loaded.device, cfg["model"].get("dtype"))
-        builder = PromptContextBuilder(tables_map, cfg.get("schema_linking"))
+        builder = PromptContextBuilder(
+            tables_map, cfg.get("schema_linking"), cfg.get("value_linking")
+        )
         batch_size = max(1, int(cfg["runtime"].get("batch_size", 1)))
         save_every = max(1, int(cfg["runtime"].get("save_every", 50)))
         log_every = max(1, int(cfg["runtime"].get("log_every", 10)))
@@ -315,7 +317,7 @@ def run_experiment(cfg: dict, *, force: bool = False) -> dict:
 
                 def process_batch(current_batch: list) -> list[dict]:
                     messages = [
-                        build_messages(cfg["prompt"], builder.get(ex.db_id, ex.question), ex.question)
+                        build_messages(cfg["prompt"], builder.get(ex.db_id, ex.question, gold_sql=ex.gold_sql), ex.question)
                         for ex in current_batch
                     ]
                     t0 = time.perf_counter()

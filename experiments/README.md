@@ -70,14 +70,14 @@ python -m experiments.cli lengths --config exp_b1_cot --pilot 40 --pilot-max-new
 
 Pilot lưu output tại `docs/length_stats/pilot_b1_cot__...jsonl` và đề xuất cap `max_new_tokens` cho B1. Sau đó cập nhật số vào `generation.max_new_tokens` trong config experiment tương ứng.
 
-Kết quả đã chạy cho `qwen2.5-coder-3b` trên `spider_test` (prompt tiếng Anh ngắn gọn, files trong `docs/length_stats/`):
+Kết quả đã chạy cho `qwen2.5-coder-3b` trên `spider_test` (prompt tiếng Anh ngắn gọn):
 
 | Experiment / dataset | Input tokens (mean / p95 / max) | Gold SQL tokens (mean / p99 / max) | `max_new_tokens` |
 |---|---:|---:|---:|
 | B0 direct / test | 336.5 / 900.7 / 924 | 31.6 / 121 / 146 | 192 (đã set trong config) |
 | B1 cot / test | 359.5 / 923.7 / 947 | 31.6 / 121 / 146 | 512 (đã set; 30-sample thực tế max 345 token) |
 
-Tất cả đều cách xa context 32,768 token (0 câu vượt context). Benchmark 30 sample trên máy local được ghi tại `docs/local_inference_benchmark.md`.
+Tất cả đều cách xa context 32,768 token (0 câu vượt context). Benchmark 30 sample trên máy local: xem `docs/analysis.md`.
 
 Có thể override nhanh khi đo:
 
@@ -211,35 +211,76 @@ Mỗi dòng `predictions.jsonl`:
 - `id` ổn định theo tên dataset + index gốc trong file JSON, dùng để resume và join với gold.
 - `summary.json` chứa thống kê `prompt_tokens/output_tokens/latency_ms` sau khi chạy để đối chiếu với bước `lengths`.
 
-## 5. Thí nghiệm schema linking / RAG-lite (`b2_schema_linked`)
+## 5. Thí nghiệm schema linking / oracle
 
-Để giảm nhiễu context, prompt chỉ đưa các bảng/cột liên quan thay vì full schema:
-- Config: `experiments/configs/exp_b2_schema_linked.yaml`, prompt `direct_sql_linked`.
-- Code: `experiments/schema_linking.py` (`PromptContextBuilder`).
-- Cách hoạt động:
-  - Tokenize tên bảng/cột (tách snake_case/camelCase, stem số ít/động từ), chấm điểm bảng theo overlap với câu hỏi, chuẩn hoá IDF trên các bảng trong DB.
-  - Chọn tối đa `max_tables` bảng điểm cao nhất.
-  - Thêm bảng bridge theo đường đi FK ngắn nhất giữa các bảng được chọn (`fk_bridge_hops`).
-  - Cột: luôn giữ PK/FK; giữ cột match token; bảng nhỏ (≤ `small_table_columns`) giữ toàn bộ cột; bảng lớn chỉ giữ cột match + key, tối đa `max_columns_per_table`.
-  - Không match được token nào → fallback toàn bộ schema (`fallback_full: true`).
-- Chuẩn bị thí nghiệm:
+### B2 – Gold oracle (giới hạn trần)
+
+- Config: `experiments/configs/exp_b2_gold_oracle.yaml` (prompt `direct_sql_linked`, `schema_linking.mode: gold_oracle`, `max_new_tokens: 192`).
+- Dùng `sqlglot` parse + qualify **gold SQL** để lấy đúng bảng/cột mà gold tham chiếu (alias, subquery, CTE, `SELECT *`), không thêm gì khác. **Không phải baseline công bằng** vì dùng gold lúc tạo context — chỉ để đo trần.
+- Context trên `spider_test` (2,147 câu): bảng trung bình 4.89 → **1.57 (−67.9%)**; cột 20.91 → **2.91 (−86.1%)**; input tokens mean **126.9** / p95 194 / max 259; fallback 0.
+- Chi tiết: `docs/analysis.md`.
+- Chạy:
   ```powershell
-  python -m experiments.cli lengths --config exp_b2_schema_linked
-  python -m experiments.cli run --config exp_b2_schema_linked
-  # local smoke (2 câu, model local):
-  python -m experiments.cli run --config exp_b2_schema_linked --limit 2 --run-tag local_smoke --set model.path=model/qwen2.5-coder-3b-instruct
+  python -m experiments.cli lengths --config exp_b2_gold_oracle
+  python -m experiments.cli run --config exp_b2_gold_oracle --run-tag oracle_t4
   ```
-- Thống kê giảm context trên `spider_test` (2147 câu): xem `docs/schema_linking_analysis.md` / `.json` và `scripts/analyze_schema_linking.py`:
-  - Bảng trung bình: 4.89 → 3.03 (-38.0%); cột: 20.91 → 12.31 (-41.1%); fallback full: 10 câu (0.47%).
-  - Prompt tokens: mean 336.5 → 235.5, p95 900.7 → 385.0, max 924 → 419 (tokenizer Qwen2.5-Coder-3B-Instruct).
-- Trên Kaggle (T4) có thể chạy trực tiếp sau khi setup code/data/model:
+  Trên Kaggle T4:
   ```bash
-  python -m experiments.cli run --config exp_b2_schema_linked \
+  python -m experiments.cli run --config exp_b2_gold_oracle \
     --dataset spider_test --run-tag t4 --device cuda:0 --dtype float16 \
     --output-root /kaggle/working/experiments_outputs \
     --set runtime.batch_size=4 --set model.path=/kaggle/input/text2sql-assets/model/qwen2.5-coder-3b-instruct
   ```
-  (hoặc dùng `exp_b2_schema_linked` trong `run_baselines.py`/cell phù hợp; output nằm ở `experiments/outputs/b2_schema_linked/...`).
+
+### B3 – Lexical schema linking / RAG-lite (`b3_schema_linked`)
+
+- Config: `experiments/configs/exp_b3_schema_linked.yaml` (prompt `direct_sql_linked`, mode `lexical`).
+- Code: `experiments/schema_linking.py` (`PromptContextBuilder`, `link_schema`, `extract_gold_schema`, `link_schema_gold`).
+- Cách hoạt động:
+  - Tokenize tên bảng/cột (tách snake_case/camelCase, stem số ít/động từ), chấm điểm bảng theo overlap với câu hỏi, chuẩn hoá IDF trên các bảng trong DB.
+  - Chọn tối đa `max_tables` bảng điểm cao nhất; thêm bảng bridge theo đường đi FK ngắn nhất giữa các bảng được chọn (`fk_bridge_hops`).
+  - Cột: luôn giữ PK/FK; giữ cột match token; bảng nhỏ (≤ `small_table_columns`) giữ toàn bộ cột; bảng lớn chỉ giữ cột match + key, tối đa `max_columns_per_table`.
+  - Không match token nào → fallback toàn bộ schema (`fallback_full: true`).
+- Context trên `spider_test`: bảng 4.89 → **3.03 (−38.0%)**; cột 20.91 → **12.31 (−41.1%)**; input tokens mean **235.5** / p95 385 / max 419; fallback full 10 câu (0.47%).
+- Chi tiết: `docs/analysis.md`.
+- Notebook kiểm tra ranking thủ công: `notebooks/schema_linking_ranking.ipynb` (set `QUESTION_INDEX`, xem ranking bảng/cột, matched tokens, lý do chọn/loại, so với gold oracle, thống kê recall trên `AGGREGATE_LIMIT` câu).
+- Chạy:
+  ```powershell
+  python -m experiments.cli lengths --config exp_b3_schema_linked
+  python -m experiments.cli run --config exp_b3_schema_linked
+  # local smoke:
+  python -m experiments.cli run --config exp_b3_schema_linked --limit 2 --run-tag local_smoke --set model.path=model/qwen2.5-coder-3b-instruct
+  ```
+  Trên Kaggle T4:
+  ```bash
+  python -m experiments.cli run --config exp_b3_schema_linked \
+    --dataset spider_test --run-tag t4 --device cuda:0 --dtype float16 \
+    --output-root /kaggle/working/experiments_outputs \
+    --set runtime.batch_size=4 --set model.path=/kaggle/input/text2sql-assets/model/qwen2.5-coder-3b-instruct
+  ```
+  Output: `experiments/outputs/b3_schema_linked/.../t4/`.
+
+### B4/B5 – Gold value oracle (trần value-cell)
+
+B2 chỉ cho đúng bảng/cột; **B4** cho thêm đúng **giá trị (cell value)** trích từ gold SQL — đo trần khi cả schema lẫn value đều đúng.
+
+- Code: `experiments/schema_linking.py` (`extract_gold_values` + `PromptContextBuilder` nhận thêm `value_cfg`); config thêm key `value_linking`.
+- `extract_gold_values` lấy literal (chuỗi/số) trong gold SQL bằng `sqlglot`, bỏ qua `LIMIT`/`OFFSET` (chỉ số dòng, không phải cell value). Prompt được nối thêm block `Relevant values:`.
+- Hai biến thể (đều `value_linking.mode: gold`, chỉ cần `sqlglot`):
+
+  | Config | Schema | Value | Đo gì |
+  |---|---|---|---|
+  | `exp_b4_gold_values` | `gold_oracle` (bảng+cột vàng) | vàng | Trần schema + value |
+  | `exp_b5_gold_values_full` | full schema | vàng | Trần value riêng (tách khỏi schema linking) |
+
+- Thang đo: `B0 full (67.16% EX)` → `B2 (trần schema)` → `B4 (trần schema+value)`. Khoảng cách **B2 → B4** cho biết value-cell đáng giá bao nhiêu; **B3 → B2** cho biết schema linking còn cách trần bao xa.
+- Chạy 1 lượt cả B2 + B4 + B5 + B3 bằng suite `suite_oracles` (Kaggle notebook `kaggle/run_oracles.ipynb`):
+
+  ```powershell
+  python -m experiments.cli run-suite --config suite_oracles --dataset spider_test --run-tag t4 `
+    --device cuda:0 --dtype float16 --set runtime.batch_size=4 `
+    --set model.path=/kaggle/input/text2sql-assets/model/qwen2.5-coder-3b-instruct
+  ```
 
 ## 6. Chạy trên Kaggle T4 x2
 
@@ -249,4 +290,31 @@ Notebook [`kaggle/run_all.ipynb`](../kaggle/run_all.ipynb) và helper [`kaggle/r
 
 ```powershell
 python -m unittest discover -s experiments/tests -v
+```
+
+## 8. Tiến độ thí nghiệm
+
+Bảng tiến độ tổng hợp:
+- [`docs/experiment_progress.html`](../docs/experiment_progress.html) — dashboard HTML đẹp, mở trực tiếp xem read-only.
+- [`docs/experiment_progress.md`](../docs/experiment_progress.md) — bản Markdown (bảng HTML merge ô ngày bằng `rowspan`).
+
+Nguồn dữ liệu: `docs/experiment_progress.json` (các cột `date`, `experiment`, `status`, `model`, `change`, `ex`, `em`, `sql_validity`, `errors`, `output_tokens`, `delta_ex`, `note`).
+
+### Xem + thêm/sửa/xoá trực tiếp trên localhost
+
+```powershell
+python scripts/progress_server.py --open
+# hoặc: python scripts/progress_server.py --port 8765
+```
+
+Mở `http://127.0.0.1:8765`:
+- Bấm **Thêm experiment** để thêm run mới (form đầy đủ các cột, tự lưu JSON + render lại MD + HTML).
+- Nút **Sửa / Xoá** trên từng dòng để chỉnh sửa hoặc xoá (có hộp xác nhận).
+- Có tìm kiếm, lọc theo trạng thái, tải JSON; cột Ngày chạy tự gộp ô (`rowspan`) khi nhiều run cùng ngày.
+- Mở file HTML trực tiếp (không qua server) vẫn xem được bảng nhưng ở chế độ tĩnh (không sửa).
+
+Render lại thủ công sau khi sửa JSON:
+
+```powershell
+python scripts/render_experiment_progress.py
 ```
